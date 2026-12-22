@@ -73,4 +73,12 @@ def organize(out, role_cat=None):
         os.makedirs(os.path.join(out, dst_dir), exist_ok=True)
         open(os.path.join(out, dst), "w", encoding="utf-8").write(_rewrite(flat[name], dst_dir))
         written.append(dst)
+    # 4) web-server entry stub: / -> 00-index.html (keeps 00-index.html first in listings)
+    stub = ('<!DOCTYPE html><html><head><meta charset="utf-8">'
+            '<meta http-equiv="refresh" content="0; url=00-index.html">'
+            '<title>Computer Engineering Resume Kit</title></head>'
+            '<body><a href="00-index.html">Enter &#8594; Computer Engineering Resume Kit / '
+            '&#1608;&#1585;&#1608;&#1583; &#1705;&#1575;&#1585;&#1582;&#1575;&#1606;&#1607; &#1585;&#1586;&#1608;&#1605;&#1607;</a></body></html>')
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(stub)
+    written.append("index.html")
     return written
