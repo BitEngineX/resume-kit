@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+"""Organizes the flat resume-kit output into numbered folders.
+
+Layout:
+  resume-kit/
+    00-index.html          <- main page, first
+    01-principles.html
+    02-resources.html
+    03-interview.html
+    04-software/           (00-index.html = category page + role pages)
+    05-data/
+    06-infra/
+    07-hardware/
+    08-design/
+    09-mgmt/
+"""
+import os, re, shutil
+
+CAT_ORDER = ["software", "data", "infra", "hardware", "design", "mgmt"]
+CAT_DIR = {slug: "%02d-%s" % (i + 4, slug) for i, slug in enumerate(CAT_ORDER)}
+ROOT_MAP = {
+    "index.html": "00-index.html",
+    "principles.html": "01-principles.html",
+    "resources.html": "02-resources.html",
+    "interview.html": "03-interview.html",
+}
+
+ROLE_CAT = {}  # role slug -> category slug (filled by organize())
+
+def new_path(name):
+    """Map a flat filename to its organized relative path."""
+    if name in ROOT_MAP:
+        return ROOT_MAP[name]
+    m = re.match(r"cat-(.+)\.html$", name)
+    if m:
+        return "%s/00-index.html" % CAT_DIR[m.group(1)]
+    m = re.match(r"(resume|guide|portfolio)-(.+)\.html$", name)
+    if m:
+        return "%s/%s-%s.html" % (CAT_DIR[ROLE_CAT[m.group(2)]], m.group(1), m.group(2))
+    raise ValueError("unknown flat file: " + name)
+
+_HREF = re.compile(r"""href=(["'])([^"']+)\1""")
+
+def _rewrite(html, dst_dir):
+    def sub(mm):
+        q, href = mm.group(1), mm.group(2)
+        if not href or href.startswith(("http", "mailto", "tel", "#")):
+            return mm.group(0)
+        base, sep, anchor = href.partition("#")
+        rel = os.path.relpath(new_path(base), dst_dir).replace(os.sep, "/")
+        tail = ("#" + anchor) if sep else ""
+        return "href=%s%s%s%s" % (q, rel, tail, q)
+    return _HREF.sub(sub, html)
+
+def organize(out, role_cat=None):
+    global ROLE_CAT
+    if role_cat:
+        ROLE_CAT = role_cat
+    # 1) read the flat HTML files just written by build.py (ignore organized leftovers)
+    flat = {}
+    for fn in os.listdir(out):
+        if fn.endswith(".html") and not fn[0].isdigit():
+            flat[fn] = open(os.path.join(out, fn), encoding="utf-8").read()
+    # 2) wipe output dir completely
+    for fn in os.listdir(out):
+        p = os.path.join(out, fn)
+        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    # 3) write organized tree, root files first (00-index.html very first)
+    written = []
+    for name in sorted(flat, key=new_path):
+        dst = new_path(name)
+        dst_dir = os.path.dirname(dst) or "."
+        os.makedirs(os.path.join(out, dst_dir), exist_ok=True)
+        open(os.path.join(out, dst), "w", encoding="utf-8").write(_rewrite(flat[name], dst_dir))
+        written.append(dst)
+    return written

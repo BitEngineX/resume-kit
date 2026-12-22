@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Behnaz Alavi | Embedded Software Engineer | رزومه — Behnaz Alavi | مهندس سیستم‌های نهفته</title>
+<meta name="description" content="Resume template for Embedded Software Engineer رزومه الگو برای مهندس سیستم‌های نهفته">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs noprint"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">سخت‌افزار و سیستم‌های جاسازی‌شده / Hardware &amp; Embedded</a> &rsaquo;
+<span class="b-fa">رزومه مهندس سیستم‌های نهفته</span><span class="b-en">Resume: Embedded Software Engineer</span></div>
+<div class="noprint" style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+  <div class="role-switch">
+    <a class="btn gold" href="guide-embedded.html"><span class="b-fa">&#128218; راهنمای صاحب رزومه</span><span class="b-en">&#128218; Owner&rsquo;s build guide</span></a>
+    <a class="btn" href="portfolio-embedded.html"><span class="b-fa">&#128200; صفحه نمونه‌کار</span><span class="b-en">&#128200; Portfolio page</span></a>
+    <a class="btn" href="00-index.html"><span class="b-fa">گرایش‌های دیگر</span><span class="b-en">Other roles in track</span></a>
+  </div>
+  <div class="tiny muted"><span class="b-fa">خروجی PDF: کلیدهای Ctrl+P سپس «Save as PDF»</span><span class="b-en">PDF: press Ctrl+P then &ldquo;Save as PDF&rdquo;</span></div>
+</div>
+
+<div class="fit-box noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; این رزومه برای چه کسی مناسب است؟</div><p class="small">مناسب کسانی که در مرز سخت‌افزار و نرم‌افزار هیجان‌زده می‌شوند. اگر دوست دارید با محدودیت‌های واقعی حافظه و توان کار کنید، RTOS یاد بگیرید و firmware بنویسید که سال‌ها در محصول بماند، مهندسی نهفته مسیر شماست.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Who should aim for this resume?</div><p class="small">For people excited at the hardware/software boundary. If you like working with real memory and power constraints, learning RTOS and writing firmware that lives in products for years, embedded engineering is your path.</p></div>
+</div>
+
+<div class="resume">
+  <div class="b-fa" dir="rtl"><h1 class="rname">Behnaz Alavi</h1><div class="r-title">مهندس سیستم‌های نهفته | C/C++، STM32، RTOS، طراحی کم‌مصرف</div><div class="r-contact">لندن، بریتانیا &nbsp;|&nbsp; +44 7700 903234 &nbsp;|&nbsp; <a href="mailto:behnaz.alavi@example.com">behnaz.alavi@example.com</a> &nbsp;|&nbsp; <a href="portfolio-embedded.html">صفحه نمونه‌کار</a></div><div class="r-sect"><h2>خلاصه حرفه‌ای</h2><div class="r-summary"><p>مهندس نهفته با <strong>۵+ سال</strong> تجربه در firmware صنعتی و مصرفی. دستیابی به مصرف استنباطی <strong>۳.۱ میکروآمپر</strong> (۲۳ ماه عمر باتری)، رهبری صنعتی‌سازی ۳ محصول BLE با تولید <strong>۴۰۰ هزار+ دستگاه</strong> در سال و کاهش <strong>۶۸٪</strong> حوادث میدانی با سیستم تشخیص و به‌روزرسانی OTA.</p></div></div><div class="r-sect"><h2>مهارت‌های کلیدی</h2><div class="r-skills-row"><b>firmware:</b> C/C++ (modern) &middot; ARM Cortex-M &middot; RTOS (FreeRTOS, Zephyr) &middot; Bootloaders &amp; OTA &middot; Peripheral drivers (SPI/I2C/UART/CAN)</div><div class="r-skills-row"><b>کم‌مصرف:</b> Low-power design &middot; Hardware bring-up &middot; Debugging (JTAG/SWD, logic analyzer) &middot; Memory-constrained programming &middot; Power/energy profiling</div><div class="r-skills-row"><b>سیستم‌ها:</b> HIL test rigs &middot; Unit testing (Unity/CMock) &middot; Static analysis (MISRA, cppcheck) &middot; CI for firmware &middot; Requirements traceability</div><div class="r-skills-row"><b>تولید:</b> BLE &middot; MQTT/CoAP &middot; LoRa basics &middot; TLS on embedded &middot; Device provisioning</div></div><div class="r-sect"><h2>سوابق شغلی</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس ارشد نهفته</span><span class="r-job-meta"> &mdash; Quanta Robotics</span></div>
+    <div class="r-job-dates">2021 &ndash; Present</div></div><ul><li>دستیابی به مصرف استنباطی ۳.۱ میکروآمپر در طراحی حسگر صنعتی؛ عمر باتری اندازه‌گیری‌شده <strong>۲۳ ماه</strong> (هدف: ۱۸ ماه) با افزودن حالت‌های deep-sleep و FIFO DMA.</li><li>رهبری firmware سه محصول BLE از نمونه‌سازی تا تولید انبوه (<strong>۴۰۰ هزار+ دستگاه/سال</strong>)؛ گذراندن صدوری CE/FCC در اولین تلاش.</li><li>طراحی زیرساخت به‌روزرسانی OTA (image دوتایی + rollback + bootloader امن)؛ کاهش <strong>۶۸٪</strong> حوادث میدانی مرتبط با firmware.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس firmware</span><span class="r-job-meta"> &mdash; Parsan Electronics</span></div>
+    <div class="r-job-dates">2018 &ndash; 2021</div></div><ul><li>پیاده‌سازی پشته پروتکل سفارشی (Modbus + CAN) روی STM32؛ بهبود ۳ برابری توان عملیاتی در بار نمونه‌برداری بالا.</li><li>ساخت HIL تست جامع (۸۰۰+ تست خودکار روی سخت‌افزار شبیه‌سازی‌شده)؛ کاهش <strong>۷۵٪</strong> باگ‌های رسیده به آزمایشگاه تأیید.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس جونیور نهفته</span><span class="r-job-meta"> &mdash; Parsan Mobile</span></div>
+    <div class="r-job-dates">2017 &ndash; 2018</div></div><ul><li>نوشتن درایورهای I2C/SPI/UART برای ۱۲ حسگر؛ ساخت ابزار تست داخلی با پایتون که زمان تأیید دستی را نصف کرد.</li></ul></div></div><div class="r-sect"><h2>پروژه‌های منتخب</h2><div class="r-proj"><b>PowerPulse</b> &mdash; چارچوب اندازه‌گیری دقیق مصرف نهفته (nA&ndash;mA) — پروفایل‌گیری انرژی را علمی کرد</div></div><div class="r-sect"><h2>تحصیلات</h2><div class="r-proj"><b>کارشناسی مهندسی برق/کامپیوتر</b>, University of Tehran <span class="muted">(2013 &ndash; 2017)</span></div></div><div class="r-sect"><h2>گواهی‌نامه‌ها</h2><div class="r-note">ARM Accredited Engineer (2021) &middot; Zephyr Project Foundations (2023)</div></div></div>
+  <div class="b-en" dir="ltr"><h1 class="rname">Behnaz Alavi</h1><div class="r-title">Embedded Software Engineer | C/C++, RTOS, Drivers, IoT</div><div class="r-contact">London, UK &nbsp;|&nbsp; +44 7700 903234 &nbsp;|&nbsp; <a href="mailto:behnaz.alavi@example.com">behnaz.alavi@example.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/behnaz-alavi">linkedin.com/in/behnaz-alavi</a> &nbsp;|&nbsp; <a href="portfolio-embedded.html">Portfolio</a></div><div class="r-sect"><h2>Professional Summary</h2><div class="r-summary">Embedded engineer with <strong>6+ years</strong> shipping firmware for constrained devices. Cut power consumption <strong>38%</strong> on a battery product (2&rarr;3.2 years life), hardened OTA updates across <strong>140k devices</strong>, and reduced firmware defects <strong>52%</strong> via HIL testing.</div></div><div class="r-sect"><h2>Core Skills</h2><div class="r-skills-row"><b>Firmware:</b> C/C++ (modern) &middot; ARM Cortex-M &middot; RTOS (FreeRTOS, Zephyr) &middot; Bootloaders &amp; OTA &middot; Peripheral drivers (SPI/I2C/UART/CAN)</div><div class="r-skills-row"><b>Systems:</b> Low-power design &middot; Hardware bring-up &middot; Debugging (JTAG/SWD, logic analyzer) &middot; Memory-constrained programming &middot; Power/energy profiling</div><div class="r-skills-row"><b>Quality:</b> HIL test rigs &middot; Unit testing (Unity/CMock) &middot; Static analysis (MISRA, cppcheck) &middot; CI for firmware &middot; Requirements traceability</div><div class="r-skills-row"><b>Connectivity:</b> BLE &middot; MQTT/CoAP &middot; LoRa basics &middot; TLS on embedded &middot; Device provisioning</div></div><div class="r-sect"><h2>Professional Experience</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Senior Embedded Engineer</span><span class="r-job-meta"> &mdash; Quanta Robotics,London</span></div>
+    <div class="r-job-dates">2021 &ndash; Present</div></div><ul><li>Optimized firmware power profile of a battery sensor (sleep states, peripheral duty-cycling), extending field life from 2 to <strong>3.2 years</strong> (&minus;38% consumption).</li><li>Designed and hardened the OTA update system for <strong>140k deployed devices</strong> (signed images, rollback, A/B partitions) with zero bricked units over 22 rollouts.</li><li>Introduced HIL test rigs and firmware CI; firmware escapes (field defects) fell <strong>52%</strong>.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Embedded Software Engineer</span><span class="r-job-meta"> &mdash; Parsan Electronics,Tehran</span></div>
+    <div class="r-job-dates">2018 &ndash; 2021</div></div><ul><li>Developed CAN-bus motor-control firmware (C, FreeRTOS) for industrial drives; closed-loop jitter reduced to <strong>&lt;100&micro;s</strong>.</li><li>Ported a legacy bare-metal codebase to FreeRTOS across 4 products; upgrade-related support tickets fell <strong>31%</strong>.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Junior Firmware Developer</span><span class="r-job-meta"> &mdash; Parsan Mobile,Tehran</span></div>
+    <div class="r-job-dates">2017 &ndash; 2018</div></div><ul><li>Wrote BLE firmware for a consumer wearable; owned the OTA bootloader and production flashing tooling.</li></ul></div></div><div class="r-sect"><h2>Selected Projects</h2><div class="r-proj"><b>TinyOTA</b> &mdash; Secure OTA for Cortex-M in <strong>16KB</strong> &mdash; signed, power-fail safe, 140k-device proven patterns</div></div><div class="r-sect"><h2>Education</h2><div class="r-proj"><b>BSc Computer Engineering</b>, University of Tehran <span class="muted">(2013 &ndash; 2017)</span> &mdash; Focus: embedded systems</div></div><div class="r-sect"><h2>Certifications</h2><div class="r-note">ARM Accredited Engineer (2021) &middot; Zephyr Project Foundations (2023)</div></div></div>
+</div>
+
+<div class="callout warn noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#9888; برای صاحب رزومه</div>
+  <p class="small">این رزومه یک <b>الگوی هدف</b> است؛ پرسونا، شرکت‌ها و اعداد آن تخیلی‌اند. قرار نیست کپی و ارسال شود!
+  راهنمای کنار دستی (<a href="guide-embedded.html">راهنمای ساخت</a>) دقیقاً توضیح می‌دهد چطور هر خط را با تلاش واقعی بسازید &mdash; بدون دروغ.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#9888; For the resume owner</div>
+  <p class="small">This is a <b>target template</b>; the persona, companies and numbers are fictional. Do not copy-send it!
+  The <a href="guide-embedded.html">build guide</a> explains exactly how to earn every line through real work &mdash; without lying.</p></div>
+</div>
+
+<div class="footer-nav noprint">
+  <a class="btn primary" href="guide-embedded.html"><span class="b-fa">قدم بعدی: راهنمای ساخت</span><span class="b-en">Next: the build guide</span></a>
+  <a class="btn" href="portfolio-embedded.html"><span class="b-fa">نمونه‌کارها</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="resume-fpga.html"><span class="b-fa">رزومه بعدی &larr;</span><span class="b-en">Next resume &rarr;</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

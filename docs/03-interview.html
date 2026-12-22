@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Prep | آمادگی مصاحبه</title>
+<meta name="description" content="Interview guide راهنمای مصاحبه">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="b-fa" dir="rtl">
+<div class="crumbs"><a href="00-index.html">خانه</a> &rsaquo; آمادگی مصاحبه</div>
+<h1>&#129309; آمادگی مصاحبه &mdash; راهنمای عمومی</h1>
+<p class="tagline">رزومه تو را به مصاحبه می‌رساند؛ مصاحبه تو را استخدام می‌کند.</p>
+<h2>&#128220; ساختار مصاحبه‌های استاندارد</h2>
+<table class="simple">
+  <tr><th>مرحله</th><th>چه چیزی سنجیده می‌شود</th><th>چطور آماده شوی</th></tr>
+  <tr><td>غربالگری رزومه (۷ ثانیه!)</td><td>تطابق سریع</td><td>رزومه سفارشی‌سازی‌شده</td></tr>
+  <tr><td>مصاحبه رفتاری ساختاریافته</td><td>رهبری اضطراری، فروتنی فکری، وجدان کاری</td><td>۵–۷ داستان STAR واقعی</td></tr>
+  <tr><td>مصاحبه فنی / نمونه‌کار</td><td>حل مسئله، عمق، تصمیم‌ها</td><td>«چرا»ی تصمیمات فنی‌ات را توضیح بده</td></tr>
+  <tr><td>طراحی سیستم (ارشد)</td><td>معماری، تریدآف</td><td>DDIA بخوان؛ تمرین با دوست</td></tr>
+  <tr><td>مصاحبه فرهنگی</td><td>Googleyness</td><td>داستان‌هایی که «ما» را نشان دهد</td></tr>
+</table>
+<h2>&#128161; فرمول STAR</h2>
+<div class="callout gold"><div class="tag">Situation &bull; Task &bull; Action &bull; Result</div>
+<p class="small"><b>موقعیت</b> کوتاه، <b>وظیفه</b> شفاف، <b>اقدام</b> با «من»، <b>نتیجه</b> با عدد. گوگل دقیقاً با همین ساختار «رهبری اضطراری» و «توانایی شناختی» را می‌سنجد (Work Rules!).</p></div>
+<h2>&#10067; سؤالات رفتاری پرتکرار</h2>
+<ul class="small">
+  <li>«مثالی از حل مسئله تحلیلی دشوار» &mdash; توانایی شناختی</li>
+  <li>«وقتی بدون اختیار رسمی جلو آمدی» &mdash; رهبری اضطراری</li>
+  <li>«وقتی با داده جدید نظرت را عوض کردی» &mdash; فروتنی فکری</li>
+  <li>«شکستی که از آن یاد گرفتی» &mdash; خودآگاهی</li>
+  <li>«تضاد با همکار/مدیر و راه حلش» &mdash; همکاری</li>
+</ul>
+<h2>&#128176; مذاکره پیشنهاد شغلی</h2>
+<ul class="small">
+  <li>تحقیق کن: بازه حقوقی (Levels.fyi، Glassdoor)، هزینه زندگی، مزایا.</li>
+  <li>اولین عدد را تو نگو؛ «بر اساس ارزش و بازار، انتظارم در محدوده X است.»</li>
+  <li>کل جبران خدمت را ببین: پایه + بونوس + سهام + یادگیری + انعطاف.</li>
+  <li>مؤدب، شفاف و مطمئن مذاکره کن؛ مذاکره حرفه‌ای نشانه بلوغ است.</li>
+</ul>
+<h2>&#9989; چک‌لیست شب قبل مصاحبه</h2>
+<ul class="check small">
+  <li>رزومه‌ام را خط‌به‌خط بلدم؛ هر عدد قابل توضیح است</li>
+  <li>۵ داستان STAR مرور شده</li>
+  <li>درباره شرکت تحقیق کرده‌ام</li>
+  <li>۳ سؤال هوشمندانه آماده کرده‌ام</li>
+  <li>محیط/اینترنت/وسایل چک شده</li>
+  <li>خواب کافی — عملکرد شناختی به خواب گره خورده</li>
+</ul>
+</div>
+
+<div class="b-en" dir="ltr">
+<div class="crumbs"><a href="00-index.html">Home</a> &rsaquo; Interview Prep</div>
+<h1>&#129309; Interview Prep &mdash; General Guide</h1>
+<p class="tagline">The resume gets you the interview; the interview gets you the job.</p>
+<h2>&#128220; Standard interview structure</h2>
+<table class="simple">
+  <tr><th>Stage</th><th>What is assessed</th><th>How to prepare</th></tr>
+  <tr><td>Resume screen (7 seconds!)</td><td>Fast relevance match</td><td>Tailored resume per posting</td></tr>
+  <tr><td>Structured behavioral interview</td><td>Emergent leadership, intellectual humility, conscientiousness</td><td>5&ndash;7 real STAR stories</td></tr>
+  <tr><td>Technical / work-sample interview</td><td>Problem solving, depth, decisions</td><td>Explain the &ldquo;why&rdquo; behind your technical choices</td></tr>
+  <tr><td>System design (senior)</td><td>Architecture, trade-offs</td><td>Read DDIA; practice with a friend</td></tr>
+  <tr><td>Culture interview</td><td>Googleyness</td><td>Stories that show &ldquo;we&rdquo;, not just &ldquo;I&rdquo;</td></tr>
+</table>
+<h2>&#128161; The STAR formula</h2>
+<div class="callout gold"><div class="tag">Situation &bull; Task &bull; Action &bull; Result</div>
+<p class="small">Brief <b>situation</b>, clear <b>task</b>, actions in first person, <b>result</b> with numbers. This is exactly how Google assesses cognitive ability and emergent leadership (Work Rules!).</p></div>
+<h2>&#10067; Common behavioral questions</h2>
+<ul class="small">
+  <li>&ldquo;An analytically difficult problem you solved&rdquo; &mdash; cognitive ability</li>
+  <li>&ldquo;When you stepped up without formal authority&rdquo; &mdash; emergent leadership</li>
+  <li>&ldquo;When new data changed your mind&rdquo; &mdash; intellectual humility</li>
+  <li>&ldquo;A failure you learned from&rdquo; &mdash; self-awareness</li>
+  <li>&ldquo;A conflict and how you resolved it&rdquo; &mdash; collaboration</li>
+</ul>
+<h2>&#128176; Negotiating the offer</h2>
+<ul class="small">
+  <li>Research: salary bands (Levels.fyi, Glassdoor), cost of living, benefits.</li>
+  <li>Don&rsquo;t name the first number; &ldquo;based on market and the value I bring, I&rsquo;m targeting the X range.&rdquo;</li>
+  <li>Look at total compensation: base + bonus + equity + learning + flexibility.</li>
+  <li>Negotiate politely and confidently &mdash; professional negotiation signals maturity.</li>
+</ul>
+<h2>&#9989; Night-before checklist</h2>
+<ul class="check small">
+  <li>I know my resume line by line; every number is explainable</li>
+  <li>5 STAR stories reviewed</li>
+  <li>Researched the company</li>
+  <li>3 smart questions prepared</li>
+  <li>Environment/internet/gear checked</li>
+  <li>Good sleep &mdash; cognitive performance depends on it</li>
+</ul>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

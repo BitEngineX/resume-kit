@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Engineering Resume Kit | کارخانه رزومه مهندسی کامپیوتر</title>
+<meta name="description" content="30 professional resumes, build guides and portfolios ۳۰ رزومه حرفه‌ای، راهنمای ساخت و نمونه‌کار">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="hero">
+  <div class="b-fa" dir="rtl">
+    <h1>۳۰ رزومه حرفه‌ای مهندسی کامپیوتر<br>الگویی برای ساختن آینده شغلی</h1>
+    <p>برای هر مسیر شغلی، یک <b>رزومه الگو</b>، یک <b>راهنمای مفصل ساخت</b> و یک <b>صفحه نمونه‌کار</b> آماده است. همه صفحات دوزبانه‌اند (فارسی/انگلیسی) و از بالای صفحه می‌توانید زبان را عوض کنید.</p>
+  </div>
+  <div class="b-en" dir="ltr">
+    <h1>30 Professional Computer Engineering Resumes<br>A Blueprint for Your Career</h1>
+    <p>For every career path: a <b>target resume</b>, a <b>detailed build guide</b>, and a <b>portfolio page</b>. Every page is bilingual (English/Persian) &mdash; switch language from the top bar.</p>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><b>30</b> <span class="b-fa">رزومه هدف</span><span class="b-en">target resumes</span></div>
+    <div class="stat"><b>30</b> <span class="b-fa">راهنمای ساخت</span><span class="b-en">build guides</span></div>
+    <div class="stat"><b>60+</b> <span class="b-fa">پروژه نمونه‌کار</span><span class="b-en">portfolio projects</span></div>
+    <div class="stat"><b>6</b> <span class="b-fa">گرایش شغلی</span><span class="b-en">career tracks</span></div>
+    <div class="stat"><b>100%</b> <span class="b-fa">مبتنی بر منابع معتبر</span><span class="b-en">research-backed</span></div>
+  </div>
+</div>
+
+<div class="b-fa" dir="rtl">
+<h2>&#129517; راهنمای انتخاب گرایش — از کجا شروع کنم؟</h2>
+<p>اگر هنوز نمی‌دانید کدام مسیر را انتخاب کنید، از <a href="02-resources.html#choose">راهنمای جامع انتخاب مسیر</a> شروع کنید، و سپس در صفحه هر دسته، بخش «<b>راهنمای انتخاب گرایش</b>» را بخوانید: این شغل واقعاً چیست، چه کسی در آن موفق می‌شود، چطور در ۳۰ روز آزمایشش کنید، و واقعیت بازار کار.</p>
+<h2>&#128218; چطور از این مجموعه استفاده کنیم؟</h2>
+<div class="grid2">
+  <div class="callout tip"><div class="tag">گام ۱ — مسیرت را انتخاب کن</div>
+  <p class="small">از ۶ گرایش زیر یکی را انتخاب کن. بخش «راهنمای انتخاب» هر دسته دقیقاً برای همین تصمیم نوشته شده.</p></div>
+  <div class="callout tip"><div class="tag">گام ۲ — رزومه الگو را ببین</div>
+  <p class="small">رزومه همان نقش را باز کن. این «تصویر هدف» توست؛ قرار نیست امروز واقعی باشد، قرار است <b>ساخته شود</b>.</p></div>
+  <div class="callout tip"><div class="tag">گام ۳ — راهنما را مو‌به‌مو اجرا کن</div>
+  <p class="small">راهنمای همان صفحه، نقشه راه یادگیری، دستور ساخت پروژه‌ها و داستان‌های مصاحبه را دارد. طبق آن تمرین کن.</p></div>
+  <div class="callout tip"><div class="tag">گام ۴ — نمونه‌کار بساز، نه ادعا</div>
+  <p class="small">پژوهش‌ها نشان می‌دهند نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام است. صفحات پروژه، دقیقاً همان چیزی است که باید بسازی.</p></div>
+</div>
+</div>
+
+<div class="b-en" dir="ltr">
+<h2>&#129517; Choosing a Track &mdash; Where Do I Start?</h2>
+<p>If you are unsure which path fits you, start with the <a href="02-resources.html#choose">comprehensive choosing guide</a>, then read the &ldquo;<b>Choosing this track</b>&rdquo; section on each category page: what the job really is, who thrives in it, how to test-drive it in 30 days, and the market reality.</p>
+<h2>&#128218; How to Use This Kit</h2>
+<div class="grid2">
+  <div class="callout tip"><div class="tag">Step 1 &mdash; Choose your track</div>
+  <p class="small">Pick one of the 6 tracks below. The &ldquo;How to choose&rdquo; section of each page exists for exactly this decision.</p></div>
+  <div class="callout tip"><div class="tag">Step 2 &mdash; Open the target resume</div>
+  <p class="small">This is a picture of your future self &mdash; not today&rsquo;s truth. It is meant to be <b>built</b>, not copied.</p></div>
+  <div class="callout tip"><div class="tag">Step 3 &mdash; Follow the build guide</div>
+  <p class="small">The guide contains the learning roadmap, project build instructions and interview stories. Practice accordingly.</p></div>
+  <div class="callout tip"><div class="tag">Step 4 &mdash; Build proof, not claims</div>
+  <p class="small">Research shows real work samples are the strongest hiring predictor. The project pages show exactly what to build.</p></div>
+</div>
+</div>
+
+<h2><span class="b-fa">&#129517; گرایش‌های شغلی</span><span class="b-en">&#129517; Career Tracks</span></h2>
+<div class="cards"><div class="card">
+  <div style="font-size:1.5rem;">&#128187;</div>
+  <h3>توسعه نرم‌افزار / Software Development</h3>
+  <div class="b-fa" dir="rtl"><p class="small">از بک‌اند و فرانت‌اند تا موبایل، DevOps و امنیت نرم‌افزار — پرتقاضاترین مسیرهای بازار کار جهانی.</p><ul class="small"><li><a href="04-software/resume-backend.html">توسعه‌دهنده بک‌اند</a></li><li><a href="04-software/resume-frontend.html">توسعه‌دهنده فرانت‌اند</a></li><li><a href="04-software/resume-fullstack.html">توسعه‌دهنده فول‌استک</a></li><li><a href="04-software/resume-mobile.html">توسعه‌دهنده موبایل</a></li><li><a href="04-software/resume-swe.html">مهندس نرم‌افزار</a></li><li><a href="04-software/resume-qa.html">مهندس تست / تضمین کیفیت</a></li><li><a href="04-software/resume-devops.html">مهندس DevOps / SRE</a></li><li><a href="04-software/resume-appsec.html">مهندس امنیت نرم‌افزار</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">From backend and frontend to mobile, DevOps and application security — the most in-demand paths in the global job market.</p><ul class="small"><li><a href="04-software/resume-backend.html">Senior Backend Engineer</a></li><li><a href="04-software/resume-frontend.html">Senior Frontend Engineer</a></li><li><a href="04-software/resume-fullstack.html">Full-Stack Engineer</a></li><li><a href="04-software/resume-mobile.html">Mobile Engineer (iOS/Android)</a></li><li><a href="04-software/resume-swe.html">Software Engineer</a></li><li><a href="04-software/resume-qa.html">QA Automation Engineer</a></li><li><a href="04-software/resume-devops.html">DevOps / Site Reliability Engineer</a></li><li><a href="04-software/resume-appsec.html">Application Security Engineer</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="04-software/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="04-software/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div><div class="card">
+  <div style="font-size:1.5rem;">&#128202;</div>
+  <h3>داده و هوش مصنوعی / Data &amp; AI</h3>
+  <div class="b-fa" dir="rtl"><p class="small">از تحلیل داده تا مهندسی یادگیری ماشین و MLOps — مسیری با رشد سریع و ترکیب آمار و مهندسی.</p><ul class="small"><li><a href="05-data/resume-datascientist.html">دانشمند داده</a></li><li><a href="05-data/resume-dataengineer.html">مهندس داده</a></li><li><a href="05-data/resume-mlengineer.html">مهندس یادگیری ماشین / هوش مصنوعی</a></li><li><a href="05-data/resume-dataanalyst.html">تحلیل‌گر داده</a></li><li><a href="05-data/resume-mlops.html">مهندس MLOps</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">From data analysis to machine learning engineering and MLOps — a fast-growing path blending statistics and engineering.</p><ul class="small"><li><a href="05-data/resume-datascientist.html">Data Scientist</a></li><li><a href="05-data/resume-dataengineer.html">Data Engineer</a></li><li><a href="05-data/resume-mlengineer.html">Machine Learning Engineer</a></li><li><a href="05-data/resume-dataanalyst.html">Data Analyst</a></li><li><a href="05-data/resume-mlops.html">MLOps Engineer</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="05-data/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="05-data/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div><div class="card">
+  <div style="font-size:1.5rem;">&#127760;</div>
+  <h3>شبکه و زیرساخت / Networks &amp; Infrastructure</h3>
+  <div class="b-fa" dir="rtl"><p class="small">ستون فقرات هر سازمان فناوری: شبکه، سرور، ابری و امنیت — مسیرهایی پایدار با گواهی‌نامه‌های معتبر جهانی.</p><ul class="small"><li><a href="06-infra/resume-network.html">مهندس شبکه</a></li><li><a href="06-infra/resume-sysadmin.html">مدیر سیستم / سرور</a></li><li><a href="06-infra/resume-cloud.html">مهندس ابری</a></li><li><a href="06-infra/resume-cyber.html">مهندس امنیت شبکه / SOC</a></li><li><a href="06-infra/resume-helpdesk.html">کارشناس پشتیبانی فنی</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">The backbone of every tech organization: networking, servers, cloud and security — stable paths with globally recognized certifications.</p><ul class="small"><li><a href="06-infra/resume-network.html">Network Engineer</a></li><li><a href="06-infra/resume-sysadmin.html">Systems Administrator</a></li><li><a href="06-infra/resume-cloud.html">Cloud Engineer (AWS)</a></li><li><a href="06-infra/resume-cyber.html">Cybersecurity Analyst (SOC)</a></li><li><a href="06-infra/resume-helpdesk.html">IT Support Engineer (Help Desk)</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="06-infra/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="06-infra/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div><div class="card">
+  <div style="font-size:1.5rem;">&#128268;</div>
+  <h3>سخت‌افزار و سیستم‌های جاسازی‌شده / Hardware &amp; Embedded</h3>
+  <div class="b-fa" dir="rtl"><p class="small">جایی که نرم‌افزار به دنیای فیزیکی می‌رسد: تراشه، FPGA، میکروکنترلر، رباتیک و IoT.</p><ul class="small"><li><a href="07-hardware/resume-hardware.html">مهندس سخت‌افزار / دیجیتال دیزاین</a></li><li><a href="07-hardware/resume-embedded.html">مهندس سیستم‌های نهفته</a></li><li><a href="07-hardware/resume-fpga.html">مهندس FPGA / معماری کامپیوتر</a></li><li><a href="07-hardware/resume-robotics.html">مهندس رباتیک و اینترنت اشیا</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">Where software meets the physical world: chips, FPGAs, microcontrollers, robotics and IoT.</p><ul class="small"><li><a href="07-hardware/resume-hardware.html">Hardware Design Engineer</a></li><li><a href="07-hardware/resume-embedded.html">Embedded Software Engineer</a></li><li><a href="07-hardware/resume-fpga.html">FPGA / Digital Design Engineer</a></li><li><a href="07-hardware/resume-robotics.html">Robotics / IoT Engineer</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="07-hardware/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="07-hardware/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div><div class="card">
+  <div style="font-size:1.5rem;">&#127912;</div>
+  <h3>طراحی و تجربه کاربری / Design &amp; UX</h3>
+  <div class="b-fa" dir="rtl"><p class="small">ترکیب هنر، روان‌شناسی و فناوری: طراحی محصول، بازی و بینایی ماشین.</p><ul class="small"><li><a href="08-design/resume-uiux.html">طراح UI/UX</a></li><li><a href="08-design/resume-gamedev.html">توسعه‌دهنده بازی</a></li><li><a href="08-design/resume-computervision.html">مهندس گرافیک کامپیوتری / بینایی ماشین</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">The blend of art, psychology and technology: product design, games and computer vision.</p><ul class="small"><li><a href="08-design/resume-uiux.html">Product Designer (UI/UX)</a></li><li><a href="08-design/resume-gamedev.html">Gameplay Programmer</a></li><li><a href="08-design/resume-computervision.html">Computer Vision / Graphics Engineer</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="08-design/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="08-design/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div><div class="card">
+  <div style="font-size:1.5rem;">&#128200;</div>
+  <h3>مدیریتی و معماری / Management &amp; Architecture</h3>
+  <div class="b-fa" dir="rtl"><p class="small">مسیرهای رهبری فنی: معماری سیستم‌ها، مدیریت پروژه و محصول و مشاوره — معمولاً پس از چند سال تجربه فنی.</p><ul class="small"><li><a href="09-mgmt/resume-architect.html">معمار نرم‌افزار</a></li><li><a href="09-mgmt/resume-solutions.html">معمار راهکار</a></li><li><a href="09-mgmt/resume-projectmanager.html">مدیر پروژه فنی</a></li><li><a href="09-mgmt/resume-productmanager.html">مدیر محصول</a></li><li><a href="09-mgmt/resume-consultant.html">کارشناس / مشاور IT</a></li></ul></div>
+  <div class="b-en" dir="ltr"><p class="small">Technical leadership paths: software architecture, program/product management and consulting — usually after a few years of hands-on engineering.</p><ul class="small"><li><a href="09-mgmt/resume-architect.html">Software Architect</a></li><li><a href="09-mgmt/resume-solutions.html">Solutions Architect</a></li><li><a href="09-mgmt/resume-projectmanager.html">Technical Program / Project Manager (Scrum Master)</a></li><li><a href="09-mgmt/resume-productmanager.html">Technical Product Manager</a></li><li><a href="09-mgmt/resume-consultant.html">IT Consultant</a></li></ul></div>
+  <div class="card-links">
+    <a class="btn" href="09-mgmt/00-index.html"><span class="b-fa">ورود به دسته &larr;</span><span class="b-en">Explore track &rarr;</span></a>
+    <a class="btn gold" href="09-mgmt/00-index.html#choose"><span class="b-fa">راهنمای انتخاب</span><span class="b-en">How to choose</span></a>
+  </div>
+</div></div>
+
+<div class="b-fa" dir="rtl">
+<h2>&#9889; چرا این رزومه‌ها «ردنشدنی» طراحی شده‌اند؟</h2>
+<ul>
+  <li><b>۷.۴ ثانیه فرصت اول</b> — چیدمان ساده، عناوین بولد، خلاصه بالای صفحه (مطالعه ردیابی چشمی Ladders)</li>
+  <li><b>فرمول X&ndash;Y&ndash;Z</b> — هر بولت: دستاورد + مقایسه + روش، با عدد (لازلو باک، <i>Work Rules!</i>)</li>
+  <li><b>شواهد به‌جای ادعا</b> — نمونه‌کار واقعی معتبرترین پیش‌بینی‌کننده عملکرد (فراتحلیل Schmidt &amp; Hunter)</li>
+  <li><b>سفارشی‌سازی</b> — تطابق با کلمات هر آگهی (گزارش HBS/Accenture)</li>
+  <li><b>دو زبانه</b> — رزومه به انگلیسی (بازار کار) + راهنما به فارسی، و برعکس؛ با یک کلیک</li>
+</ul>
+<div class="callout gold"><div class="tag">&#128161; یادآوری مهم</div>
+<p class="small">هیچ رزومه‌ای «۱۰۰٪ تضمینی» نیست؛ اما ترکیب این اصول + نمونه‌کار واقعی، شانس را به حداکثر می‌رساند. تنها خط قرمز: <b>هرگز دروغ ننویس</b>.</p></div>
+</div>
+
+<div class="b-en" dir="ltr">
+<h2>&#9889; Why These Resumes Are Designed to Be &ldquo;Un-rejectable&rdquo;</h2>
+<ul>
+  <li><b>The 7.4-second first impression</b> &mdash; simple layout, bold titles, summary at top (Ladders eye-tracking study)</li>
+  <li><b>The X&ndash;Y&ndash;Z formula</b> &mdash; every bullet: accomplishment + comparison + method, with numbers (Laszlo Bock, <i>Work Rules!</i>)</li>
+  <li><b>Evidence over claims</b> &mdash; real work samples are the strongest performance predictor (Schmidt &amp; Hunter meta-analysis)</li>
+  <li><b>Tailoring</b> &mdash; mirror each job posting&rsquo;s language (HBS/Accenture report)</li>
+  <li><b>Bilingual</b> &mdash; resumes in English (job market) + guides in Farsi, and vice versa; one click</li>
+</ul>
+<div class="callout gold"><div class="tag">&#128161; Important reminder</div>
+<p class="small">No resume is &ldquo;100% guaranteed&rdquo;; but these principles + real proof maximize your odds. One red line: <b>never lie</b>.</p></div>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

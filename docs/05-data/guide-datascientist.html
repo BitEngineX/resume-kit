@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Guide — Data Scientist | راهنمای ساخت — دانشمند داده</title>
+<meta name="description" content="Complete build guide for the Data Scientist resume راهنمای کامل ساخت رزومه دانشمند داده">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">داده و هوش مصنوعی / Data &amp; AI</a> &rsaquo;
+<span class="b-fa">راهنمای ساخت دانشمند داده</span><span class="b-en">Build guide: Data Scientist</span></div>
+
+<h1><span class="b-fa">&#128218; راهنمای صاحب رزومه: دانشمند داده</span><span class="b-en">&#128218; Owner&rsquo;s Build Guide: Data Scientist</span></h1>
+<p class="tagline">
+  <span class="b-fa">الگوی شما: <b>Arash Tehrani</b> &mdash; Data Scientist</span>
+  <span class="b-en">Your model persona: <b>Arash Tehrani</b> &mdash; دانشمند داده</span>
+  &nbsp;<a class="btn primary" href="resume-datascientist.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-datascientist.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+</p>
+
+<div class="callout gold">
+  <div class="b-fa" dir="rtl"><div class="tag">&#127919; فلسفه این راهنما</div>
+  <p class="small">این رزومه «عکسی از آینده» است. تو قرار نیست امروز صاحبش باشی؛ قرار است <b>۶ تا ۱۲ ماه</b> طبق همین راهنما تمرین کنی،
+  پروژه بسازی و سپس با صداقت کامل، همین رزومه را با دستاوردهای <b>واقعی خودت</b> پر کنی. آمار و اسامی تخیلی‌اند؛ <b>مسیر</b> واقعی است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#127919; The philosophy of this guide</div>
+  <p class="small">This resume is a photo of your future self. You are not supposed to own it today &mdash; you are supposed to spend <b>6&ndash;12 months</b> practicing,
+  building projects, and then filling these lines with your <b>real achievements</b>, honestly. Names and stats are fictional; the <b>path</b> is real.</p></div>
+</div>
+
+<div class="fit-box">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; آیا این مسیر برای توست؟</div><p class="small">مناسب کنجکاوها: کسانی که می‌خواهند بدانند «چرا»، نه فقط «چه چیزی». اگر آمار را دوست دارید ولی می‌خواهید تصمیم‌های واقعی کسب‌وکار را تغییر دهید (نه فقط مدل بسازید)، دانشمند داده مسیر شماست. ترکیب ریاضیات + تفکر تجاری + ارتباط.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Is this path for you?</div><p class="small">For the curious: people who want to know &ldquo;why&rdquo;, not just &ldquo;what&rdquo;. If you like statistics but want to change real business decisions (not just build models), data science is your path. Math + business sense + communication.</p></div>
+</div>
+
+<h2><span class="b-fa">&#128161; چرا رزومه الگو این‌طور نوشته شده؟</span><span class="b-en">&#128161; Why is the target resume written this way?</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li>رزومه داده با «تصمیم و اثر» نوشته شده نه «مدل»: 820k پوند نگه‌داشته‌شده — زبان کسب‌وکار (HBR: سند بازاریابی).</li><li>ترکیب آزمایش‌گاهی (A/B، power analysis) + ML، تمایز بزرگ دانشمند داده حرفه‌ای از «کسی که فقط مدل می‌سازد» است.</li><li>پروژه UpliftLab تفکر علّی را نشان می‌دهد — کمیاب‌ترین مهارت داده در بازار (سرمایه شغلی نایاب، نیوپورت).</li></ul>
+<div class="callout"><div class="tag">اصول ثابت در همه رزومه‌های این مجموعه</div>
+<ul class="small"><li><b>فرمول X&ndash;Y&ndash;Z</b> (باق): هر بولت = دستاورد + مقایسه + روش، با عدد.</li><li><b>قانون ۷.۴ ثانیه</b> (Ladders): خلاصه بالای صفحه، عناوین بولد، چیدمان تمیز.</li><li><b>بدون صفت توخالی</b> (HBR): به‌جای «نتیجه‌گرا»، مثال و عدد بیاور.</li><li><b>شواهد نه ادعا</b> (Schmidt &amp; Hunter): نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام.</li><li><b>سفارشی‌سازی برای هر آگهی</b> (HBS ۲۰۲۱): کلمات کلیدی آگهی را بازتاب بده.</li></ul></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li>The data resume speaks &ldquo;decisions and impact&rdquo;, not &ldquo;models&rdquo;: &pound;820k retained &mdash; the language of business (HBR: marketing document).</li><li>Experimentation skills (A/B, power analysis) plus ML is what separates professional data scientists from &ldquo;model builders&rdquo;.</li><li>UpliftLab demonstrates causal thinking &mdash; the rarest data skill in the market (Newport&rsquo;s rare career capital).</li></ul>
+<div class="callout"><div class="tag">Standards used in every resume of this kit</div>
+<ul class="small"><li><b>The X&ndash;Y&ndash;Z formula</b> (Bock): every bullet = accomplishment + comparison + method, with numbers.</li><li><b>The 7.4-second rule</b> (Ladders): summary on top, bold titles, clean layout.</li><li><b>No hollow adjectives</b> (HBR): show examples and numbers instead of &ldquo;results-driven&rdquo;.</li><li><b>Evidence over claims</b> (Schmidt &amp; Hunter): real work samples are the strongest hiring predictor.</li><li><b>Tailor per posting</b> (HBS 2021): mirror each job ad&rsquo;s keywords.</li></ul></div></div>
+
+<h2><span class="b-fa">&#127758; داستان این پرسونا (الگوی مسیر)</span><span class="b-en">&#127758; The persona&rsquo;s story (path model)</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">آرش با گزارش‌های اکسل شروع کرد؛ اولین تحلیلش (کاهش ۱۳٪ غیبت بیماران) نشان داد داده یعنی بهبود زندگی واقعی. بعد در زنیث تله‌کام به سمت مدل‌سازی رفت و در کایت ریتیل تصمیم‌سازی با آزمایش‌های A/B را یاد گرفت — همان‌جا بود که فهمید «مدل خوب، مدلی است که تصمیم را عوض کند». الگوی آرش: آمار را عمیق یاد بگیر، ولی همیشه اثر کارت را با آزمایش محک بزن.</p></div>
+<div class="b-en" dir="ltr"><p class="small">Arash started with Excel reports; his first analysis (13% fewer patient no-shows) showed data means improving real lives. Then at Zenith Telecom he moved into modeling, and at Kite Retail he learned decision-making through A/B tests &mdash; where he realized &ldquo;a good model is one that changes a decision&rdquo;. Arash&rsquo;s pattern: learn statistics deeply, but always pressure-test your impact with experiments.</p></div>
+
+<h2><span class="b-fa">&#128694; نقشه راه یادگیری</span><span class="b-en">&#128694; Learning roadmap</span></h2>
+<div class="b-fa" dir="rtl"><p class="small muted">زمان‌ها تخمینی‌اند؛ مهم‌ترین قانون: <b>تمرین عمدی</b> (Cal Newport) — هر روز کمی فراتر از توان فعلی.</p><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۰ — پایه‌های داده</span><span class="ph-dur">۰ تا ۳ ماه</span></div><ul class="small"><li>SQL تا سطح پیشرفته + پایتون (pandas)؛ تحلیل داده واقعی روی datasetهای عمومی.</li><li>آمار پایه: توزیع‌ها، فرضیه، بازه اطمینان (کتاب <span class="l">Practical Statistics for Data Scientists</span>).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۱ — ML عملی</span><span class="ph-dur">۳ تا ۵ ماه</span></div><ul class="small"><li>scikit-learn: رگرسیون، طبقه‌بندی، درخت‌ها، validation؛ <span class="l">Hands-On ML</span> (Géron).</li><li>اولین مدل end-to-end با pipeline کامل (پاک‌سازی &rarr; مدل &rarr; ارزیابی &rarr; گزارش).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۲ — آزمایش و علیت</span><span class="ph-dur">۳ تا ۵ ماه</span></div><ul class="small"><li>طراحی آزمایش، power analysis، A/B testing؛ آزمایش تصادفی واقعی تمرین کن.</li><li>استنتاج علّی (DiD، uplift)؛ UpliftLab را بساز.</li><li>Spark/dbt پایه برای مقیاس.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۳ — بازار</span><span class="ph-dur">۲ تا ۴ ماه</span></div><ul class="small"><li>مطالعه کیس: یک مشکل کسب‌وکار را از داده تا توصیه حل کن (portfolio case study).</li><li>رزومه با «اثر» عددی؛ تمرین مصاحبه استنتاج آماری و ML.</li><li>سفارشی‌سازی برای هر آگهی (Product DS / ML-heavy / Analytics-heavy).</li></ul></div></div>
+<div class="b-en" dir="ltr"><p class="small muted">Times are estimates; the key rule: <b>deliberate practice</b> (Cal Newport) &mdash; stretch slightly beyond your current ability every day.</p><div class="phase"><div class="ph-head"><span class="ph-name">Phase 0 &mdash; Data foundations</span><span class="ph-dur">0&ndash;3 months</span></div><ul class="small"><li>Advanced SQL + Python (pandas); analyze real public datasets.</li><li>Basic statistics: distributions, hypothesis tests, confidence intervals (<span class="l">Practical Statistics for Data Scientists</span>).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 1 &mdash; Practical ML</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>scikit-learn: regression, classification, trees, validation; <span class="l">Hands-On ML</span> (Géron).</li><li>One full end-to-end model with complete pipeline.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 2 &mdash; Experimentation &amp; causality</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>Experiment design, power analysis, A/B testing; run real randomized tests.</li><li>Causal inference (DiD, uplift); build UpliftLab.</li><li>Spark/dbt basics for scale.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 3 &mdash; Market</span><span class="ph-dur">2&ndash;4 months</span></div><ul class="small"><li>Case studies: solve one business problem from data to recommendation.</li><li>X&ndash;Y&ndash;Z resume; practice statistical inference and ML interviews.</li><li>Tailor per Product DS / ML-heavy / Analytics-heavy posting.</li></ul></div></div>
+
+<h2><span class="b-fa">&#128295; ساخت پروژه‌های نمونه‌کار</span><span class="b-en">&#128295; Building the portfolio projects</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">این پروژه‌ها همان‌هایی‌اند که در <a href="portfolio-datascientist.html">صفحه نمونه‌کار</a> می‌بینی. بسازشان، مستند کن، روی GitHub واقعی‌ات منتشر کن:</p><h3>&#128736; UpliftLab</h3><ul class="small"><li>T-learner و منحنی Qini روی داده مصنوعی با حقیقت معلوم.</li><li>X-learner و وزن‌دهی تمایل؛ تست‌های شبیه‌سازی.</li><li>گزارش Plotly + نوت‌بوک مثال کاربردی (کیس بازاریابی).</li><li>مستندات + بنچمارک مقایسه‌ای؛ انتشار.</li></ul></div>
+<div class="b-en" dir="ltr"><p class="small">These are the projects on your <a href="portfolio-datascientist.html">portfolio page</a>. Build them, document them, publish them on your real GitHub:</p><h3>&#128736; UpliftLab</h3><ul class="small"><li>T-learner and Qini curves on synthetic data with known ground truth.</li><li>X-learner and propensity weighting; simulation tests.</li><li>Plotly report + worked marketing example notebook.</li><li>Docs + comparison benchmarks; publish.</li></ul></div>
+
+<h2><span class="b-fa">&#129504; داستان‌های STAR برای مصاحبه</span><span class="b-en">&#129504; STAR stories for interviews</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">گوگل و شرکت‌های بزرگ با مصاحبه ساختاریافته، «رهبری اضطراری» و «فروتنی فکری» را می‌سنجند. این‌ها را واقعی کن:</p><div class="star"><div class="q">&#10067; چطور تأثیر مدل را اثبات کردی؟</div><div class="a small"><b>STAR:</b> تیم مارکتینگ مدل churn را برای همه کاربران پرریسک اعمال می‌کرد و بودجه هدر می‌رفت (S). طراحی holdout تصادفی و مدل uplift پیشنهاد دادم (T/A). درآمد نگه‌داشته‌شده 820k پوند در سال با اطمینان آماری اندازه‌گیری شد (R).</div></div><div class="star"><div class="q">&#10067; A/B تستی که تصمیم را عوض کرد؟</div><div class="a small">تستی که نشان داد یک فیچر «موفق» در واقع engagement را کوتاه‌مدت بالا ولی retention را پایین می‌آورد (guardrail metrics). جلوی ship گرفته شد — تصمیم‌های مهارتشده، دقیقاً همان چیزی است که در مصاحبه تعریف می‌کنم.</div></div></div>
+<div class="b-en" dir="ltr"><p class="small">Google and top firms probe &ldquo;emergent leadership&rdquo; and &ldquo;intellectual humility&rdquo; in structured interviews. Make these your own:</p><div class="star"><div class="q">&#10067; How did you prove the model&rsquo;s impact?</div><div class="a small"><b>STAR:</b> marketing applied the churn model to all high-risk users and budget leaked (S). I designed a randomized holdout and proposed an uplift model (T/A). Retained revenue measured at &pound;820k/year with statistical confidence (R).</div></div><div class="star"><div class="q">&#10067; An A/B test that changed a decision?</div><div class="a small">A test showed a &ldquo;successful&rdquo; feature raised short-term engagement but hurt retention (guardrail metrics). We stopped the ship &mdash; disciplined decisions are exactly what I tell in interviews.</div></div></div>
+
+<h2><span class="b-fa">&#9989; چک‌لیست نهایی پیش از ارسال</span><span class="b-en">&#9989; Final checklist before sending</span></h2>
+<div class="b-fa" dir="rtl"><ul class="check small"><li>هر عددی در رزومه، منبع تحلیل داشته باشد</li><li>حداقل یک case study مکتوب (مسئله، داده، روش، نتیجه)</li><li>پایتون/SQL واقعاً قوی (مصاحبه فنی دارد)</li><li>اطلاعات تماس جایگزین شده</li><li>PDF چک شده</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="check small"><li>Every number backed by an analysis source</li><li>At least one written case study (problem, data, method, result)</li><li>Genuinely strong Python/SQL (technical interviews exist)</li><li>Real contact details</li><li>PDF checked</li></ul></div>
+
+<h2><span class="b-fa">&#128680; خط قرمزها (هرگز!)</span><span class="b-en">&#128680; Red lines (never!)</span></h2>
+<div class="b-fa" dir="rtl"><ul class="dont small"><li>مدل‌های کتابخانه‌ای (Kaggle boilerplate) را دستاورد معرفی نکن</li><li>p-value بدون بحث اندازه اثر ننویس</li><li>درباره «هوش مصنوعی» اغراق نکن — دقت مدل را با بازه اطمینان بنویس</li><li>داده‌های محرمانه کارفرمای قبلی را در پروژه‌ها استفاده/فاش نکن</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="dont small"><li>Don&rsquo;t present Kaggle boilerplate as achievements</li><li>Don&rsquo;t write p-values without effect sizes</li><li>Don&rsquo;t exaggerate &ldquo;AI&rdquo; &mdash; state accuracy with confidence intervals</li><li>Don&rsquo;t use/leak previous employers&rsquo; confidential data</li></ul></div>
+
+<h2><span class="b-fa">&#128218; منابع پیشنهادی</span><span class="b-en">&#128218; Recommended resources</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li><span class="l">Practical Statistics for Data Scientists</span> &mdash; Bruce &amp; Bruce</li><li><span class="l">Hands-On Machine Learning</span> &mdash; Aurélien Géron</li><li><span class="l">Trustworthy Online Controlled Experiments</span> &mdash; Kohavi et al.</li><li><span class="l">The Effect</span> &mdash; Nick Huntington-Klein (علیت، رایگان آنلاین)</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; قانون طلایی</div>
+<p class="small">«آن‌قدر خوب شو که نتوانند نادیده‌ات بگیرند.» (استیو مارتین، به‌نقل از <i>So Good They Can't Ignore You</i>) رزومه خوب، محصول جانبی مهارت خوب است.</p></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li><span class="l">Practical Statistics for Data Scientists</span> &mdash; Bruce &amp; Bruce</li><li><span class="l">Hands-On Machine Learning</span> &mdash; Aurélien Géron</li><li><span class="l">Trustworthy Online Controlled Experiments</span> &mdash; Kohavi et al.</li><li><span class="l">The Effect</span> &mdash; Nick Huntington-Klein</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; The golden rule</div>
+  <p class="small">&ldquo;Be so good they can&rsquo;t ignore you.&rdquo; (Steve Martin, via <i>So Good They Can&rsquo;t Ignore You</i>) A good resume is a by-product of good skills.</p></div></div>
+
+<div class="footer-nav">
+  <a class="btn primary" href="resume-datascientist.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-datascientist.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="00-index.html"><span class="b-fa">&larr; داده و هوش مصنوعی</span><span class="b-en">&larr; Data &amp; AI</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

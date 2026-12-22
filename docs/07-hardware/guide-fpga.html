@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Guide — FPGA / Digital Design Engineer | راهنمای ساخت — مهندس FPGA / معماری کامپیوتر</title>
+<meta name="description" content="Complete build guide for the FPGA / Digital Design Engineer resume راهنمای کامل ساخت رزومه مهندس FPGA / معماری کامپیوتر">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">سخت‌افزار و سیستم‌های جاسازی‌شده / Hardware &amp; Embedded</a> &rsaquo;
+<span class="b-fa">راهنمای ساخت مهندس FPGA / معماری کامپیوتر</span><span class="b-en">Build guide: FPGA / Digital Design Engineer</span></div>
+
+<h1><span class="b-fa">&#128218; راهنمای صاحب رزومه: مهندس FPGA / معماری کامپیوتر</span><span class="b-en">&#128218; Owner&rsquo;s Build Guide: FPGA / Digital Design Engineer</span></h1>
+<p class="tagline">
+  <span class="b-fa">الگوی شما: <b>Sina Khodaei</b> &mdash; FPGA / Digital Design Engineer</span>
+  <span class="b-en">Your model persona: <b>Sina Khodaei</b> &mdash; مهندس FPGA / معماری کامپیوتر</span>
+  &nbsp;<a class="btn primary" href="resume-fpga.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-fpga.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+</p>
+
+<div class="callout gold">
+  <div class="b-fa" dir="rtl"><div class="tag">&#127919; فلسفه این راهنما</div>
+  <p class="small">این رزومه «عکسی از آینده» است. تو قرار نیست امروز صاحبش باشی؛ قرار است <b>۶ تا ۱۲ ماه</b> طبق همین راهنما تمرین کنی،
+  پروژه بسازی و سپس با صداقت کامل، همین رزومه را با دستاوردهای <b>واقعی خودت</b> پر کنی. آمار و اسامی تخیلی‌اند؛ <b>مسیر</b> واقعی است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#127919; The philosophy of this guide</div>
+  <p class="small">This resume is a photo of your future self. You are not supposed to own it today &mdash; you are supposed to spend <b>6&ndash;12 months</b> practicing,
+  building projects, and then filling these lines with your <b>real achievements</b>, honestly. Names and stats are fictional; the <b>path</b> is real.</p></div>
+</div>
+
+<div class="fit-box">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; آیا این مسیر برای توست؟</div><p class="small">مناسب کسانی که از تفکر موازی و سخت‌افزار قابل‌پیکربندی لذت می‌برند. اگر به VHDL/Verilog، سیگنال‌های پرسرعت و شتاب‌دهنده‌های سخت‌افزاری علاقه دارید، طراحی FPGA مسیر کم‌رقیب، دقیق و درخشان است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Is this path for you?</div><p class="small">For people who enjoy parallel thinking and reconfigurable hardware. If VHDL/Verilog, high-speed signals and hardware accelerators attract you, FPGA design is a low-competition, precise, brilliant path.</p></div>
+</div>
+
+<h2><span class="b-fa">&#128161; چرا رزومه الگو این‌طور نوشته شده؟</span><span class="b-en">&#128161; Why is the target resume written this way?</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li>مسیر FPGA کم‌رقیب و تخصصی است؛ رزومه با «timing، coverage، فرکانس» صحبت می‌کند — زبان دقیق این صنعت.</li><li>پروژه RiscV-SoC-Lab هم معماری را نشان می‌دهد هم انضباط verification — دو ستون استخدام در این حوزه.</li><li>داستان باگ‌های CDC و چک‌لیست حاصل، نمونه «مالکیت و یادگیری» است.</li></ul>
+<div class="callout"><div class="tag">اصول ثابت در همه رزومه‌های این مجموعه</div>
+<ul class="small"><li><b>فرمول X&ndash;Y&ndash;Z</b> (باق): هر بولت = دستاورد + مقایسه + روش، با عدد.</li><li><b>قانون ۷.۴ ثانیه</b> (Ladders): خلاصه بالای صفحه، عناوین بولد، چیدمان تمیز.</li><li><b>بدون صفت توخالی</b> (HBR): به‌جای «نتیجه‌گرا»، مثال و عدد بیاور.</li><li><b>شواهد نه ادعا</b> (Schmidt &amp; Hunter): نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام.</li><li><b>سفارشی‌سازی برای هر آگهی</b> (HBS ۲۰۲۱): کلمات کلیدی آگهی را بازتاب بده.</li></ul></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li>FPGA skill is proven by &ldquo;frequency, throughput and reliability&rdquo; &mdash; the resume is written in exactly those numbers.</li><li>StreamCore is a complete project (RTL, testbench, real board) &mdash; showcase-worthy.</li><li>FPGA has a deep but narrow talent market; documented portfolios get hired faster.</li></ul>
+<div class="callout"><div class="tag">Standards used in every resume of this kit</div>
+<ul class="small"><li><b>The X&ndash;Y&ndash;Z formula</b> (Bock): every bullet = accomplishment + comparison + method, with numbers.</li><li><b>The 7.4-second rule</b> (Ladders): summary on top, bold titles, clean layout.</li><li><b>No hollow adjectives</b> (HBR): show examples and numbers instead of &ldquo;results-driven&rdquo;.</li><li><b>Evidence over claims</b> (Schmidt &amp; Hunter): real work samples are the strongest hiring predictor.</li><li><b>Tailor per posting</b> (HBS 2021): mirror each job ad&rsquo;s keywords.</li></ul></div></div>
+
+<h2><span class="b-fa">&#127758; داستان این پرسونا (الگوی مسیر)</span><span class="b-en">&#127758; The persona&rsquo;s story (path model)</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">سینا در پارسان با timing constraintها دست‌به‌گریبان بود؛ همان سختی، او را به «timing closure» معتاد کرد. در زنیث شتاب‌دهنده‌های DSP ساخت و با سه باگ CDC در سیلیکون، درس بزرگ verification را گرفت. امروز هسته RISC-V می‌سازد. الگوی سینا: verification را جدی بگیر — کدی که شبیه‌سازی نشده، فقط یک فرض است.</p></div>
+<div class="b-en" dir="ltr"><p class="small">Parsa fell in love with Verilog in a university digital design course; the professor said &ldquo;hardware thinks in parallel&rdquo; and that sentence set his path. At Aron he designed an accelerator 9x faster than software, and at SkyCore he reached 380MHz timing closure. Parsa&rsquo;s pattern: FPGA is for people who like thinking in parallel &mdash; and documenting every cycle.</p></div>
+
+<h2><span class="b-fa">&#128694; نقشه راه یادگیری</span><span class="b-en">&#128694; Learning roadmap</span></h2>
+<div class="b-fa" dir="rtl"><p class="small muted">زمان‌ها تخمینی‌اند؛ مهم‌ترین قانون: <b>تمرین عمدی</b> (Cal Newport) — هر روز کمی فراتر از توان فعلی.</p><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۰ — دیجیتال و HDL</span><span class="ph-dur">۰ تا ۳ ماه</span></div><ul class="small"><li>مدارهای دیجیتال پیشرفته؛ معماری کامپیوتر (Patterson/Hennessy).</li><li>Verilog/SystemVerilog با sim (Icarus/Verilator)؛ ۱۰ مدار کوچک بساز.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۱ — FPGA واقعی</span><span class="ph-dur">۳ تا ۶ ماه</span></div><ul class="small"><li>یک برد FPGA (Arty/Cmod)؛ راه‌اندازی LED تا پردازنده ساده.</li><li>AXI و سیستم‌ها؛ Vivado/Quartus جریان کاری کامل.</li><li>تست‌بنچ نویسی حرفه‌ای.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۲ — معماری و تأیید</span><span class="ph-dur">۳ تا ۶ ماه</span></div><ul class="small"><li>RISC-V معماری؛ pipeline و hazardها.</li><li>UVM/cocotb؛ formal پایه (SVA).</li><li>RiscV-SoC-Lab را بساز.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۳ — بازار</span><span class="ph-dur">۲ تا ۳ ماه</span></div><ul class="small"><li>پورتفولیو: RTL + گزارش‌های timing/coverage + ویدیوی روی برد.</li><li>تمرین مصاحبه: طراحی FSM/پایپ‌لاین روی وایت‌بورد، سؤال timing.</li><li>سفارشی‌سازی برای FPGA/ASIC/Architecture هر آگهی.</li></ul></div></div>
+<div class="b-en" dir="ltr"><p class="small muted">Times are estimates; the key rule: <b>deliberate practice</b> (Cal Newport) &mdash; stretch slightly beyond your current ability every day.</p><div class="phase"><div class="ph-head"><span class="ph-name">Phase 0 &mdash; Digital fundamentals</span><span class="ph-dur">0&ndash;3 months</span></div><ul class="small"><li>Digital design (FSM, pipeline, memory); Verilog/VHDL.</li><li>Simulate with Icarus Verilog/ModelSim.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 1 &mdash; RTL &amp; verification</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>Synthesizable RTL principles (CDC, timing); testbench with cocotb/UVM.</li><li>FPGA design flow (Vivado/Quartus); implement real boards.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 2 &mdash; Architecture</span><span class="ph-dur">3&ndash;6 months</span></div><ul class="small"><li>SoC concepts (Zynq, AXI, DMA); DSP in hardware (filtering, FFT).</li><li>Timing closure and area optimization; security/encryption.</li><li>Build StreamCore.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 3 &mdash; Market</span><span class="ph-dur">2&ndash;3 months</span></div><ul class="small"><li>Portfolio with frequency/throughput numbers and waveforms.</li><li>Interview practice: RTL design, FSM, timing analysis.</li><li>Tailor per telecom/embedded-DSP/accelerator posting.</li></ul></div></div>
+
+<h2><span class="b-fa">&#128295; ساخت پروژه‌های نمونه‌کار</span><span class="b-en">&#128295; Building the portfolio projects</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">این پروژه‌ها همان‌هایی‌اند که در <a href="portfolio-fpga.html">صفحه نمونه‌کار</a> می‌بینی. بسازشان، مستند کن، روی GitHub واقعی‌ات منتشر کن:</p><h3>&#128736; RiscV-SoC-Lab</h3><ul class="small"><li>زیرمجموعه RV32I (ALU، regfile، fetch/decode)؛ اجرای riscv-tests در Verilator.</li><li>افزودن M-extension، hazard/forwarding؛ مستندسازی پایپ‌لاین.</li><li>پارچه AXI-lite + UART/SPI/timer؛ boot ROM با برنامه C ساده.</li><li>پروژه Vivado برای Arty A7-100؛ timing closure تا 180MHz؛ گزارش coverage + راهنمای معماری README.</li></ul></div>
+<div class="b-en" dir="ltr"><p class="small">These are the projects on your <a href="portfolio-fpga.html">portfolio page</a>. Build them, document them, publish them on your real GitHub:</p><h3>&#128736; StreamCore</h3><ul class="small"><li>Pipeline architecture in RTL with simulation testbenches.</li><li>AXI4-Stream interface + DMA to DRAM; cocotb integration tests.</li><li>Timing constraints; optimize closure to 380MHz.</li><li>Real board measurement + comparison benchmarks vs software (README).</li></ul></div>
+
+<h2><span class="b-fa">&#129504; داستان‌های STAR برای مصاحبه</span><span class="b-en">&#129504; STAR stories for interviews</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">گوگل و شرکت‌های بزرگ با مصاحبه ساختاریافته، «رهبری اضطراری» و «فروتنی فکری» را می‌سنجند. این‌ها را واقعی کن:</p><div class="star"><div class="q">&#10067; سه باگ CDC در سیلیکون چه درسی داد؟</div><div class="a small"><b>STAR:</b> چیپ شبیه‌سازی‌شده سالم بود ولی در سیلیکون، خطاهای تصادفی دامنه‌های کلاک متفاوت (S). با موج‌نگار داخلی (ILA) سه نقطه همگام‌سازی ناقص پیدا شد (A). چک‌لیست CDC و گیت‌های همگام‌سازی استاندارد نوشتم که برای تیم اجباری شد؛ دیگر تکرار نشد (R).</div></div><div class="star"><div class="q">&#10067; چرا verification مهم‌تر از RTL است؟</div><div class="a small">چون هزینه باگ با هر مرحله جلوتر، ده‌برابر می‌شود. ماتریس coverage بدون تفسیر، «آرامش دروغین» است؛ من در reviewها همیشه می‌پرسم «این coverage دقیقاً چه چیزی را اثبات می‌کند؟»</div></div></div>
+<div class="b-en" dir="ltr"><p class="small">Google and top firms probe &ldquo;emergent leadership&rdquo; and &ldquo;intellectual humility&rdquo; in structured interviews. Make these your own:</p><div class="star"><div class="q">&#10067; How did you get 9x speedup?</div><div class="a small"><b>STAR:</b> software signal processing missed real-time deadlines (S). I designed a pipeline architecture in RTL with dataflow optimization (A). 9x throughput with microsecond-constant latency and stable 24/7 operation (R).</div></div><div class="star"><div class="q">&#10067; How do you handle timing closure?</div><div class="a small">With constraints and discipline: register retiming, pipelining critical paths, targeted placement. I raised 300MHz&ndash;&gt;380MHz with three targeted iterations, documented in the repo.</div></div></div>
+
+<h2><span class="b-fa">&#9989; چک‌لیست نهایی پیش از ارسال</span><span class="b-en">&#9989; Final checklist before sending</span></h2>
+<div class="b-fa" dir="rtl"><ul class="check small"><li>پروژه RTL کامل با تست‌بنچ (نه فقط کد خام)</li><li>گزارش‌های timing/coverage واقعی</li><li>حداقل یک برد FPGA تجربه شده</li><li>تمرین سؤالات مصاحبه معماری/FSM</li><li>PDF چک شده</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="check small"><li>A real FPGA design (board or documented simulation)</li><li>Timing/throughput numbers in resume</li><li>Understanding of verification (testbench)</li><li>Real contact details</li><li>PDF checked</li></ul></div>
+
+<h2><span class="b-fa">&#128680; خط قرمزها (هرگز!)</span><span class="b-en">&#128680; Red lines (never!)</span></h2>
+<div class="b-fa" dir="rtl"><ul class="dont small"><li>RTL بدون تست‌بنچ نشان نده — در مصاحبه verification می‌پرسند</li><li>درباره frequency/timing ادعا نکن بدون گزارش</li><li>پروژه‌های دانشگاهی ساده را بزرگ‌تر از آنچه‌اند جلوه نده</li><li>UVM را نام نبر مگر واقعاً تجربه‌اش کرده باشی</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="dont small"><li>Don&rsquo;t present simulation-only as &ldquo;deployed&rdquo;</li><li>Don&rsquo;t write &ldquo;VHDL/Verilog&rdquo; without real projects</li><li>Don&rsquo;t exaggerate frequencies &mdash; interviewers ask for timing reports</li><li>Don&rsquo;t ignore CDC &mdash; interviewers&rsquo; favorite question</li></ul></div>
+
+<h2><span class="b-fa">&#128218; منابع پیشنهادی</span><span class="b-en">&#128218; Recommended resources</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li><span class="l">Computer Organization and Design (RISC-V)</span> &mdash; Patterson &amp; Hennessy</li><li><span class="l">SystemVerilog for Verification</span> &mdash; Chris Spear</li><li><span class="l">Advanced Chip Design</span> &mdash; Kao Cheng</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; قانون طلایی</div>
+<p class="small">«آن‌قدر خوب شو که نتوانند نادیده‌ات بگیرند.» (استیو مارتین، به‌نقل از <i>So Good They Can't Ignore You</i>) رزومه خوب، محصول جانبی مهارت خوب است.</p></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li><span class="l">The Zynq Book</span> (free)</li><li><span class="l">RTL Design with SystemVerilog</span></li><li><span class="l">Digital Design and Computer Architecture</span> &mdash; Harris &amp; Harris</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; The golden rule</div>
+  <p class="small">&ldquo;Be so good they can&rsquo;t ignore you.&rdquo; (Steve Martin, via <i>So Good They Can&rsquo;t Ignore You</i>) A good resume is a by-product of good skills.</p></div></div>
+
+<div class="footer-nav">
+  <a class="btn primary" href="resume-fpga.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-fpga.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="00-index.html"><span class="b-fa">&larr; سخت‌افزار و سیستم‌های جاسازی‌شده</span><span class="b-en">&larr; Hardware &amp; Embedded</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

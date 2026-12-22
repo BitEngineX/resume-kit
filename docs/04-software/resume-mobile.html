@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Nima Farhadi | Mobile Engineer (iOS/Android) | رزومه — Nima Farhadi | توسعه‌دهنده موبایل</title>
+<meta name="description" content="Resume template for Mobile Engineer (iOS/Android) رزومه الگو برای توسعه‌دهنده موبایل">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs noprint"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">توسعه نرم‌افزار / Software Development</a> &rsaquo;
+<span class="b-fa">رزومه توسعه‌دهنده موبایل</span><span class="b-en">Resume: Mobile Engineer (iOS/Android)</span></div>
+<div class="noprint" style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+  <div class="role-switch">
+    <a class="btn gold" href="guide-mobile.html"><span class="b-fa">&#128218; راهنمای صاحب رزومه</span><span class="b-en">&#128218; Owner&rsquo;s build guide</span></a>
+    <a class="btn" href="portfolio-mobile.html"><span class="b-fa">&#128200; صفحه نمونه‌کار</span><span class="b-en">&#128200; Portfolio page</span></a>
+    <a class="btn" href="00-index.html"><span class="b-fa">گرایش‌های دیگر</span><span class="b-en">Other roles in track</span></a>
+  </div>
+  <div class="tiny muted"><span class="b-fa">خروجی PDF: کلیدهای Ctrl+P سپس «Save as PDF»</span><span class="b-en">PDF: press Ctrl+P then &ldquo;Save as PDF&rdquo;</span></div>
+</div>
+
+<div class="fit-box noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; این رزومه برای چه کسی مناسب است؟</div><p class="small">مناسب کسانی که می‌خواهند محصولشان در جیب مردم باشد و از کار روی دستگاه واقعی لذت می‌برند. اگر به جزئیات تجربه موبایل (لمس، آفلاین، باتری، اعلان) حساسید و حاضرید چرخه انتشار استور را تحمل کنید، موبایل مسیر شماست.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Who should aim for this resume?</div><p class="small">For people who want their product in users&rsquo; pockets and enjoy real-device work. If you care about mobile UX details (touch, offline, battery, notifications) and can handle store release cycles, mobile is your path.</p></div>
+</div>
+
+<div class="resume">
+  <div class="b-fa" dir="rtl"><h1 class="rname">Nima Farhadi</h1><div class="r-title">مهندس موبایل | Flutter، React Native، Swift</div><div class="r-contact">لندن، بریتانیا &nbsp;|&nbsp; +44 7700 900456 &nbsp;|&nbsp; <a href="mailto:nima.farhadi@example.com">nima.farhadi@example.com</a> &nbsp;|&nbsp; <a href="portfolio-mobile.html">صفحه نمونه‌کار</a></div><div class="r-sect"><h2>خلاصه حرفه‌ای</h2><div class="r-summary"><p>مهندس موبایل با <strong>۵+ سال</strong> تجربه در انتشار اپ‌های Flutter و React Native با <strong>۵۰۰ هزار+ نصب</strong>. کاهش <strong>۷۴٪</strong> نرخ کرش، بهبود <strong>۴۱٪</strong> زمان اجرای سرد و ارتقای امتیاز استور از <strong>۳.۶ به ۴.۷</strong>.</p></div></div><div class="r-sect"><h2>مهارت‌های کلیدی</h2><div class="r-skills-row"><b>موبایل:</b> Flutter / Dart &middot; React Native &middot; Swift (iOS) &middot; Kotlin (Android) &middot; Offline-first architecture</div><div class="r-skills-row"><b>کیفیت و انتشار:</b> Crashlytics / Sentry &middot; Fastlane &middot; App Store &amp; Play Console &middot; Automated UI tests &middot; Feature-flag rollouts</div><div class="r-skills-row"><b>اتصالات بک‌اند:</b> Firebase &middot; GraphQL &middot; REST &middot; Push notifications &middot; In-app purchases (StoreKit/Play Billing)</div><div class="r-skills-row"><b>شیوه‌ها:</b> Performance profiling &middot; Accessibility (mobile) &middot; CI for mobile &middot; Release train management</div></div><div class="r-sect"><h2>سوابق شغلی</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس موبایل</span><span class="r-job-meta"> &mdash; Helix Payments</span></div>
+    <div class="r-job-dates">2022 &ndash; Present</div></div><ul><li>بازسازی کیف پول مشتریان با Flutter (<strong>۵۰۰ هزار+ نصب</strong>)؛ کاهش <strong>۴۱٪</strong> زمان اجرای سرد (۳.۲ &rarr; ۱.۹ ثانیه) با بارگذاری معوق و تنظیم isolate.</li><li>کاهش نرخ کرش از <strong>۲.۱٪ به ۰.۵۵٪</strong> (۷۴٪-) با ریتم منظم triage در Sentry و مهاجرت null-safety.</li><li>ارتقای امتیاز Play Store از <strong>۳.۶ به ۴.۷</strong> با حلقه بازخورد درون‌برنامه‌ای و رفع ۱۰ مشکل برتر گزارش‌شده در دو چرخه انتشار.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">توسعه‌دهنده React Native</span><span class="r-job-meta"> &mdash; Orbit Labs</span></div>
+    <div class="r-job-dates">2020 &ndash; 2022</div></div><ul><li>تحویل اپ فروش میدانی (offline-first با sync SQLite) برای <strong>۲۴۰ ویزیتور</strong>؛ کاهش ۲۸٪ زمان ثبت سفارش.</li><li>ساخت کتابخانه کامپوننت مشترک iOS/Android که زمان ساخت صفحه جدید را از ۲ روز به ~۴ ساعت رساند.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">توسعه‌دهنده جونیور اندروید</span><span class="r-job-meta"> &mdash; Parsan Mobile</span></div>
+    <div class="r-job-dates">2018 &ndash; 2020</div></div><ul><li>توسعه ۳ اپ Kotlin (سفارش غذا، وفاداری) با مجموع <strong>۱۸۰ هزار نصب</strong>؛ مالک ماژول پرداخت.</li></ul></div></div><div class="r-sect"><h2>پروژه‌های منتخب</h2><div class="r-proj"><b>OfflineSync</b> &mdash; لایه sync آفلاین مبتنی بر CRDT برای Flutter/RN — ساخته‌شده برای بازارهای کم‌اتصال، <strong>۱.۱ هزار star</strong></div></div><div class="r-sect"><h2>تحصیلات</h2><div class="r-proj"><b>کارشناسی مهندسی کامپیوتر</b>, University of Tehran <span class="muted">(2014 &ndash; 2018)</span></div></div><div class="r-sect"><h2>گواهی‌نامه‌ها</h2><div class="r-note">Google Associate Android Developer (2020) &middot; Meta React Native Developer (2022)</div></div></div>
+  <div class="b-en" dir="ltr"><h1 class="rname">Nima Farhadi</h1><div class="r-title">Mobile Engineer | Flutter, React Native, Swift</div><div class="r-contact">London, UK &nbsp;|&nbsp; +44 7700 900456 &nbsp;|&nbsp; <a href="mailto:nima.farhadi@example.com">nima.farhadi@example.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/nima-farhadi">linkedin.com/in/nima-farhadi</a> &nbsp;|&nbsp; <a href="portfolio-mobile.html">Portfolio</a></div><div class="r-sect"><h2>Professional Summary</h2><div class="r-summary">Mobile engineer with <strong>5+ years</strong> shipping Flutter and React Native apps to <strong>500k+ installs</strong>. Cut crash rate <strong>74%</strong>, reduced cold start <strong>41%</strong>, and grew app-store rating from <strong>3.6 to 4.7</strong>.</div></div><div class="r-sect"><h2>Core Skills</h2><div class="r-skills-row"><b>Mobile:</b> Flutter / Dart &middot; React Native &middot; Swift (iOS) &middot; Kotlin (Android) &middot; Offline-first architecture</div><div class="r-skills-row"><b>Quality &amp; Release:</b> Crashlytics / Sentry &middot; Fastlane &middot; App Store &amp; Play Console &middot; Automated UI tests &middot; Feature-flag rollouts</div><div class="r-skills-row"><b>Backend Touchpoints:</b> Firebase &middot; GraphQL &middot; REST &middot; Push notifications &middot; In-app purchases (StoreKit/Play Billing)</div><div class="r-skills-row"><b>Practices:</b> Performance profiling &middot; Accessibility (mobile) &middot; CI for mobile &middot; Release train management</div></div><div class="r-sect"><h2>Professional Experience</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Mobile Engineer</span><span class="r-job-meta"> &mdash; Helix Payments,London</span></div>
+    <div class="r-job-dates">2022 &ndash; Present</div></div><ul><li>Rebuilt the consumer wallet in Flutter (<strong>500k+ installs</strong>); cold-start time cut <strong>41%</strong> (3.2s &rarr; 1.9s) via deferred loading and isolate tuning.</li><li>Drove crash-rate reduction from <strong>2.1% to 0.55%</strong> (&minus;74%) with a structured Sentry triage ritual and null-safety migration.</li><li>Raised Play Store rating from <strong>3.6 to 4.7</strong> by shipping an in-app feedback loop and fixing the top-10 reported issues within two release trains.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">React Native Developer</span><span class="r-job-meta"> &mdash; Orbit Labs,London</span></div>
+    <div class="r-job-dates">2020 &ndash; 2022</div></div><ul><li>Shipped the field-sales app (offline-first, SQLite sync) used by <strong>240 reps</strong>; order-entry time fell <strong>28%</strong>.</li><li>Built a shared component library for iOS/Android that cut new-screen build time from 2 days to <strong>~4 hours</strong>.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Junior Android Developer</span><span class="r-job-meta"> &mdash; Parsan Mobile,Tehran</span></div>
+    <div class="r-job-dates">2018 &ndash; 2020</div></div><ul><li>Developed 3 Kotlin apps (food delivery, loyalty) totaling <strong>180k installs</strong>; owned the payment module.</li></ul></div></div><div class="r-sect"><h2>Selected Projects</h2><div class="r-proj"><b>OfflineSync</b> &mdash; CRDT-based offline sync for Flutter/RN &mdash; built for low-connectivity markets, <strong>1.1k stars</strong></div></div><div class="r-sect"><h2>Education</h2><div class="r-proj"><b>BSc Computer Engineering</b>, University of Tehran <span class="muted">(2014 &ndash; 2018)</span></div></div><div class="r-sect"><h2>Certifications</h2><div class="r-note">Google Associate Android Developer (2020) &middot; Meta React Native Developer (2022)</div></div></div>
+</div>
+
+<div class="callout warn noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#9888; برای صاحب رزومه</div>
+  <p class="small">این رزومه یک <b>الگوی هدف</b> است؛ پرسونا، شرکت‌ها و اعداد آن تخیلی‌اند. قرار نیست کپی و ارسال شود!
+  راهنمای کنار دستی (<a href="guide-mobile.html">راهنمای ساخت</a>) دقیقاً توضیح می‌دهد چطور هر خط را با تلاش واقعی بسازید &mdash; بدون دروغ.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#9888; For the resume owner</div>
+  <p class="small">This is a <b>target template</b>; the persona, companies and numbers are fictional. Do not copy-send it!
+  The <a href="guide-mobile.html">build guide</a> explains exactly how to earn every line through real work &mdash; without lying.</p></div>
+</div>
+
+<div class="footer-nav noprint">
+  <a class="btn primary" href="guide-mobile.html"><span class="b-fa">قدم بعدی: راهنمای ساخت</span><span class="b-en">Next: the build guide</span></a>
+  <a class="btn" href="portfolio-mobile.html"><span class="b-fa">نمونه‌کارها</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="resume-swe.html"><span class="b-fa">رزومه بعدی &larr;</span><span class="b-en">Next resume &rarr;</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

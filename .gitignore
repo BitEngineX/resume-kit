@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+resume-kit/
+*.zip
+.DS_Store

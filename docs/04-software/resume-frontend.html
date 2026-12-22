@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Sara Ahmadi | Senior Frontend Engineer | رزومه — Sara Ahmadi | توسعه‌دهنده فرانت‌اند</title>
+<meta name="description" content="Resume template for Senior Frontend Engineer رزومه الگو برای توسعه‌دهنده فرانت‌اند">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs noprint"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">توسعه نرم‌افزار / Software Development</a> &rsaquo;
+<span class="b-fa">رزومه توسعه‌دهنده فرانت‌اند</span><span class="b-en">Resume: Senior Frontend Engineer</span></div>
+<div class="noprint" style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+  <div class="role-switch">
+    <a class="btn gold" href="guide-frontend.html"><span class="b-fa">&#128218; راهنمای صاحب رزومه</span><span class="b-en">&#128218; Owner&rsquo;s build guide</span></a>
+    <a class="btn" href="portfolio-frontend.html"><span class="b-fa">&#128200; صفحه نمونه‌کار</span><span class="b-en">&#128200; Portfolio page</span></a>
+    <a class="btn" href="00-index.html"><span class="b-fa">گرایش‌های دیگر</span><span class="b-en">Other roles in track</span></a>
+  </div>
+  <div class="tiny muted"><span class="b-fa">خروجی PDF: کلیدهای Ctrl+P سپس «Save as PDF»</span><span class="b-en">PDF: press Ctrl+P then &ldquo;Save as PDF&rdquo;</span></div>
+</div>
+
+<div class="fit-box noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; این رزومه برای چه کسی مناسب است؟</div><p class="small">مناسب کسانی که هم چشم زیبایی‌شناسی دارند هم ذهن فنی؛ کسانی که از اینکه میلیون‌ها نفر روزانه با کارشان تعامل می‌کنند انرژی می‌گیرند. اگر جزئیات پیکسل‌ها و سرعت لود صفحه هر دو برایتان مهم است، فرانت‌اند انتخاب شماست.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Who should aim for this resume?</div><p class="small">For people with both an aesthetic eye and an engineering mind &mdash; energized by millions interacting with your work daily. If pixel details and page-load speed both matter to you, frontend is your choice.</p></div>
+</div>
+
+<div class="resume">
+  <div class="b-fa" dir="rtl"><h1 class="rname">Sara Ahmadi</h1><div class="r-title">مهندس ارشد فرانت‌اند | React، TypeScript، پرفورمنس وب</div><div class="r-contact">لندن، بریتانیا &nbsp;|&nbsp; +44 7700 900234 &nbsp;|&nbsp; <a href="mailto:sara.ahmadi@example.com">sara.ahmadi@example.com</a> &nbsp;|&nbsp; <a href="portfolio-frontend.html">صفحه نمونه‌کار</a></div><div class="r-sect"><h2>خلاصه حرفه‌ای</h2><div class="r-summary"><p>مهندس ارشد فرانت‌اند با <strong>۶+ سال</strong> تجربه در ساخت اپ‌های دسترس‌پذیر و سریع. امتیاز Lighthouse را از <strong>۵۴ به ۹۲</strong> رساندم، نرخ تبدیل چک‌اوت را <strong>۱۸٪</strong> افزایش دادم و دیزاین‌سیستمی ساختم که <strong>۴ تیم محصول</strong> از آن استفاده می‌کنند.</p></div></div><div class="r-sect"><h2>مهارت‌های کلیدی</h2><div class="r-skills-row"><b>زبان‌ها و فریم‌ورک‌ها:</b> TypeScript &middot; JavaScript (ES2023) &middot; React &middot; Next.js &middot; Vue 3</div><div class="r-skills-row"><b>استایل و دیزاین‌سیستم:</b> CSS Architecture (BEM, CUBE) &middot; Tailwind &middot; Storybook &middot; Figma handoff &middot; WCAG 2.2 AA</div><div class="r-skills-row"><b>کیفیت و پرفورمنس:</b> Jest &middot; Playwright &middot; Lighthouse CI &middot; Web Vitals (INP/LCP) &middot; Bundle analysis</div><div class="r-skills-row"><b>شیوه‌ها:</b> Component-driven development &middot; Accessibility-first &middot; A/B testing &middot; Design QA &middot; Code review culture</div></div><div class="r-sect"><h2>سوابق شغلی</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس ارشد فرانت‌اند</span><span class="r-job-meta"> &mdash; Lumen Studio</span></div>
+    <div class="r-job-dates">2022 &ndash; Present</div></div><ul><li>بازسازی جریان چک‌اوت با React/TypeScript و server components؛ افزایش نرخ تبدیل <strong>۱۷.۶٪</strong> و کاهش LCP از <strong>۳.۴ به ۱.۲ ثانیه</strong> در موبایل.</li><li>ارتقای امتیاز Lighthouse سایت از <strong>۵۴ به ۹۲</strong> با pipeline تصویر، کداسپلیتینگ مسیر و رفع مشکلات INP؛ کاهش نرخ پرش ارگانیک <strong>۱۱٪</strong>.</li><li>رهبری دیزاین‌سیستم (۲۸ کامپوننت، Storybook، تست رگرسیون بصری) با پذیرش <strong>۴ تیم محصول</strong>؛ کاهش ~۳۰٪ زمان ساخت UI برای قابلیت‌های جدید.</li><li>راه‌اندازی ممیزی دسترس‌پذیری (WCAG 2.2 AA)؛ رفع <strong>۶۳</strong> نقض بحرانی و اجباری کردن پشتیبانی صفحه‌کلید/screen reader در تعریف «تمام‌شده».</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس فرانت‌اند</span><span class="r-job-meta"> &mdash; Kite Retail Group</span></div>
+    <div class="r-job-dates">2020 &ndash; 2022</div></div><ul><li>مهاجرت فروشگاه قدیمی jQuery (۱۲۰ هزار خط) به Vue 3 به‌صورت تدریجی و بدون توقف قابلیت‌ها؛ تحویل <strong>۱۹ انتشار</strong> هنگام مهاجرت.</li><li>کاهش <strong>۴۱٪</strong> حجم باندل (۱.۱MB &rarr; ۶۴۰KB فشرده) با tree-shaking و lazy routes؛ بهبود ۱.۴ ثانیه‌ای time-to-interactive.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">توسعه‌دهنده وب جونیور</span><span class="r-job-meta"> &mdash; Zenith Digital Agency</span></div>
+    <div class="r-job-dates">2018 &ndash; 2020</div></div><ul><li>تحویل <strong>۲۳ وب‌سایت کلاینتی</strong> (WordPress/React) با میانگین امتیاز SEO لighthouse <strong>۹۶</strong>.</li><li>ساخت استارتر کیت کامپوننت داخلی که راه‌اندازی پروژه جدید را از ۲ روز به <strong>۳ ساعت</strong> رساند.</li></ul></div></div><div class="r-sect"><h2>پروژه‌های منتخب</h2><div class="r-proj"><b>A11yKit</b> &mdash; ابزار دسترس‌پذیری React با اجرای CI — <strong>۲.۴ هزار star</strong>، ۲۴ قانون lint مپ‌شده به WCAG</div><div class="r-proj"><b>WebVitals Dashboard</b> &mdash; داشبورد RUM خودمیزبان با معیارهای p75 میدانی و <strong>صفر اسکریپت شخص ثالث</strong></div></div><div class="r-sect"><h2>تحصیلات</h2><div class="r-proj"><b>کارشناسی مهندسی نرم‌افزار</b>, Amirkabir University of Technology <span class="muted">(2014 &ndash; 2018)</span> &mdash; جزو ۵٪ برتر دوره</div><div class="r-proj"><b>نانودگری فرانت‌اند (Udacity)</b>, Udacity <span class="muted">(2018)</span></div></div><div class="r-sect"><h2>گواهی‌نامه‌ها</h2><div class="r-note">Google Mobile Web Specialist (2021) &middot; Professional Scrum Developer I (2022)</div></div></div>
+  <div class="b-en" dir="ltr"><h1 class="rname">Sara Ahmadi</h1><div class="r-title">Senior Frontend Engineer | React, TypeScript, Web Performance</div><div class="r-contact">London, UK &nbsp;|&nbsp; +44 7700 900234 &nbsp;|&nbsp; <a href="mailto:sara.ahmadi@example.com">sara.ahmadi@example.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/sara-ahmadi">linkedin.com/in/sara-ahmadi</a> &nbsp;|&nbsp; <a href="portfolio-frontend.html">Portfolio</a></div><div class="r-sect"><h2>Professional Summary</h2><div class="r-summary">Senior frontend engineer with <strong>6+ years</strong> crafting accessible, high-performance web apps. Raised Lighthouse performance from <strong>54 to 92</strong>, lifted checkout conversion <strong>18%</strong>, and led a design-system adopted by <strong>4 product teams</strong>.</div></div><div class="r-sect"><h2>Core Skills</h2><div class="r-skills-row"><b>Languages &amp; Frameworks:</b> TypeScript &middot; JavaScript (ES2023) &middot; React &middot; Next.js &middot; Vue 3</div><div class="r-skills-row"><b>Styling &amp; Design Systems:</b> CSS Architecture (BEM, CUBE) &middot; Tailwind &middot; Storybook &middot; Figma handoff &middot; WCAG 2.2 AA</div><div class="r-skills-row"><b>Quality &amp; Performance:</b> Jest &middot; Playwright &middot; Lighthouse CI &middot; Web Vitals (INP/LCP) &middot; Bundle analysis</div><div class="r-skills-row"><b>Practices:</b> Component-driven development &middot; Accessibility-first &middot; A/B testing &middot; Design QA &middot; Code review culture</div></div><div class="r-sect"><h2>Professional Experience</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Senior Frontend Engineer</span><span class="r-job-meta"> &mdash; Lumen Studio,London</span></div>
+    <div class="r-job-dates">2022 &ndash; Present</div></div><ul><li>Rebuilt the checkout flow in React/TypeScript with server components, lifting conversion <strong>17.6%</strong> and cutting LCP from <strong>3.4s to 1.2s</strong> on mobile.</li><li>Raised Lighthouse performance of the marketing site from <strong>54 to 92</strong> via image pipelines, route-level code splitting and INP fixes; organic bounce rate fell <strong>11%</strong>.</li><li>Led a design system (28 components, Storybook, visual regression tests) adopted by <strong>4 product teams</strong>; UI build time for new features dropped ~<strong>30%</strong>.</li><li>Established accessibility audits (WCAG 2.2 AA); removed <strong>63</strong> critical violations and made keyboard/screen-reader support part of the definition of done.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Frontend Engineer</span><span class="r-job-meta"> &mdash; Kite Retail Group,Manchester</span></div>
+    <div class="r-job-dates">2020 &ndash; 2022</div></div><ul><li>Migrated a legacy jQuery storefront (120k LOC) to Vue 3 incrementally with zero feature freeze; shipped <strong>19 releases</strong> during migration.</li><li>Cut bundle size <strong>41%</strong> (1.1MB &rarr; 640KB gzipped) through tree-shaking and lazy routes; time-to-interactive improved <strong>1.4s</strong>.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Junior Web Developer</span><span class="r-job-meta"> &mdash; Zenith Digital Agency,Manchester</span></div>
+    <div class="r-job-dates">2018 &ndash; 2020</div></div><ul><li>Delivered <strong>23 client websites</strong> (WordPress/React) with average Lighthouse SEO score of <strong>96</strong>.</li><li>Built an internal component starter kit that reduced new-project setup from 2 days to <strong>3 hours</strong>.</li></ul></div></div><div class="r-sect"><h2>Selected Projects</h2><div class="r-proj"><b>A11yKit</b> &mdash; React accessibility toolkit with CI enforcement &mdash; <strong>2.4k stars</strong>, 24 lint rules mapped to WCAG</div><div class="r-proj"><b>WebVitals Dashboard</b> &mdash; Self-hosted RUM dashboard delivering p75 field metrics with <strong>zero third-party scripts</strong></div></div><div class="r-sect"><h2>Education</h2><div class="r-proj"><b>BSc Software Engineering</b>, Amirkabir University of Technology <span class="muted">(2014 &ndash; 2018)</span> &mdash; Top 5% of cohort</div><div class="r-proj"><b>Frontend Nanodegree</b>, Udacity <span class="muted">(2018)</span></div></div><div class="r-sect"><h2>Certifications</h2><div class="r-note">Google Mobile Web Specialist (2021) &middot; Professional Scrum Developer I (2022)</div></div></div>
+</div>
+
+<div class="callout warn noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#9888; برای صاحب رزومه</div>
+  <p class="small">این رزومه یک <b>الگوی هدف</b> است؛ پرسونا، شرکت‌ها و اعداد آن تخیلی‌اند. قرار نیست کپی و ارسال شود!
+  راهنمای کنار دستی (<a href="guide-frontend.html">راهنمای ساخت</a>) دقیقاً توضیح می‌دهد چطور هر خط را با تلاش واقعی بسازید &mdash; بدون دروغ.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#9888; For the resume owner</div>
+  <p class="small">This is a <b>target template</b>; the persona, companies and numbers are fictional. Do not copy-send it!
+  The <a href="guide-frontend.html">build guide</a> explains exactly how to earn every line through real work &mdash; without lying.</p></div>
+</div>
+
+<div class="footer-nav noprint">
+  <a class="btn primary" href="guide-frontend.html"><span class="b-fa">قدم بعدی: راهنمای ساخت</span><span class="b-en">Next: the build guide</span></a>
+  <a class="btn" href="portfolio-frontend.html"><span class="b-fa">نمونه‌کارها</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="resume-fullstack.html"><span class="b-fa">رزومه بعدی &larr;</span><span class="b-en">Next resume &rarr;</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

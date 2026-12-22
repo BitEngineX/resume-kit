@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Guide — Technical Program / Project Manager (Scrum Master) | راهنمای ساخت — مدیر پروژه فنی</title>
+<meta name="description" content="Complete build guide for the Technical Program / Project Manager (Scrum Master) resume راهنمای کامل ساخت رزومه مدیر پروژه فنی">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">مدیریتی و معماری / Management &amp; Architecture</a> &rsaquo;
+<span class="b-fa">راهنمای ساخت مدیر پروژه فنی</span><span class="b-en">Build guide: Technical Program / Project Manager (Scrum Master)</span></div>
+
+<h1><span class="b-fa">&#128218; راهنمای صاحب رزومه: مدیر پروژه فنی</span><span class="b-en">&#128218; Owner&rsquo;s Build Guide: Technical Program / Project Manager (Scrum Master)</span></h1>
+<p class="tagline">
+  <span class="b-fa">الگوی شما: <b>Hamed Zare</b> &mdash; Technical Program / Project Manager (Scrum Master)</span>
+  <span class="b-en">Your model persona: <b>Hamed Zare</b> &mdash; مدیر پروژه فنی</span>
+  &nbsp;<a class="btn primary" href="resume-projectmanager.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-projectmanager.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+</p>
+
+<div class="callout gold">
+  <div class="b-fa" dir="rtl"><div class="tag">&#127919; فلسفه این راهنما</div>
+  <p class="small">این رزومه «عکسی از آینده» است. تو قرار نیست امروز صاحبش باشی؛ قرار است <b>۶ تا ۱۲ ماه</b> طبق همین راهنما تمرین کنی،
+  پروژه بسازی و سپس با صداقت کامل، همین رزومه را با دستاوردهای <b>واقعی خودت</b> پر کنی. آمار و اسامی تخیلی‌اند؛ <b>مسیر</b> واقعی است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#127919; The philosophy of this guide</div>
+  <p class="small">This resume is a photo of your future self. You are not supposed to own it today &mdash; you are supposed to spend <b>6&ndash;12 months</b> practicing,
+  building projects, and then filling these lines with your <b>real achievements</b>, honestly. Names and stats are fictional; the <b>path</b> is real.</p></div>
+</div>
+
+<div class="fit-box">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; آیا این مسیر برای توست؟</div><p class="small">مناسب کسانی که از نظم دادن به هرج‌ومرج لذت می‌برند و می‌توانند هم با مهندسان حرف بزنند هم با مدیران. اگر سازمان‌دهی، ارتباطات و حل تعارض برایتان طبیعی است، مدیریت پروژه مسیر پایدار و پرتقاضای شماست.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Is this path for you?</div><p class="small">For people who enjoy bringing order to chaos and can speak with both engineers and executives. If organization, communication and conflict resolution come naturally to you, project management is your stable, in-demand path.</p></div>
+</div>
+
+<h2><span class="b-fa">&#128161; چرا رزومه الگو این‌طور نوشته شده؟</span><span class="b-en">&#128161; Why is the target resume written this way?</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li>مدیر پروژه فنی با «تحویل + قابلیت پیش‌بینی» سنجیده می‌شود؛ رزومه هر دو را عددی کرده (2.1M، 89% predictability).</li><li>سوابق Scrum/PMI در این مسیر واقعاً امتیاز دارند (برخلاف برخی مسیرها).</li><li>پروژه DeliveryRadar نشان می‌دهد TPM داده‌محور است — تمایز بزرگ نسبت به مدیران سنتی.</li></ul>
+<div class="callout"><div class="tag">اصول ثابت در همه رزومه‌های این مجموعه</div>
+<ul class="small"><li><b>فرمول X&ndash;Y&ndash;Z</b> (باق): هر بولت = دستاورد + مقایسه + روش، با عدد.</li><li><b>قانون ۷.۴ ثانیه</b> (Ladders): خلاصه بالای صفحه، عناوین بولد، چیدمان تمیز.</li><li><b>بدون صفت توخالی</b> (HBR): به‌جای «نتیجه‌گرا»، مثال و عدد بیاور.</li><li><b>شواهد نه ادعا</b> (Schmidt &amp; Hunter): نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام.</li><li><b>سفارشی‌سازی برای هر آگهی</b> (HBS ۲۰۲۱): کلمات کلیدی آگهی را بازتاب بده.</li></ul></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li>PMs are valued by &ldquo;on-time, budget, satisfaction&rdquo; numbers &mdash; the resume leads with 91% on-time and &pound;2.8M.</li><li>The crisis-recovery story (2 months &rarr; 9 days) is a real &ldquo;leadership in crisis&rdquo; example.</li><li>DeliveryOS systematizes the discipline &mdash; beyond a tool, a way of thinking.</li></ul>
+<div class="callout"><div class="tag">Standards used in every resume of this kit</div>
+<ul class="small"><li><b>The X&ndash;Y&ndash;Z formula</b> (Bock): every bullet = accomplishment + comparison + method, with numbers.</li><li><b>The 7.4-second rule</b> (Ladders): summary on top, bold titles, clean layout.</li><li><b>No hollow adjectives</b> (HBR): show examples and numbers instead of &ldquo;results-driven&rdquo;.</li><li><b>Evidence over claims</b> (Schmidt &amp; Hunter): real work samples are the strongest hiring predictor.</li><li><b>Tailor per posting</b> (HBS 2021): mirror each job ad&rsquo;s keywords.</li></ul></div></div>
+
+<h2><span class="b-fa">&#127758; داستان این پرسونا (الگوی مسیر)</span><span class="b-en">&#127758; The persona&rsquo;s story (path model)</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">حامد از مستندسازی نیازمندی‌ها شروع کرد و یاد گرفت «جنگ‌های scope با جمله‌های بد آغاز می‌شوند». اسکرام‌مستر شد، سه تیم آشوب‌زده را به جریان پایدار رساند، و حالا برنامه‌های چندتیمی را مدیریت می‌کند. الگوی حامد: اول سیستم را ببین، بعد از مردم بپرس؛ و هرگز تاریخ دقیق نده، بازه اطمینان بده.</p></div>
+<div class="b-en" dir="ltr"><p class="small">Leila started as Scrum Master and realized &ldquo;process without empathy is bureaucracy&rdquo;. The turning point was a 2-month-delayed project she rescued (delivered with 9 days of delay). At Helix she manages &pound;2.8M annual budgets and 23 projects. Leila&rsquo;s pattern: project management is 20% process, 80% people and communication.</p></div>
+
+<h2><span class="b-fa">&#128694; نقشه راه یادگیری</span><span class="b-en">&#128694; Learning roadmap</span></h2>
+<div class="b-fa" dir="rtl"><p class="small muted">زمان‌ها تخمینی‌اند؛ مهم‌ترین قانون: <b>تمرین عمدی</b> (Cal Newport) — هر روز کمی فراتر از توان فعلی.</p><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۰ — درک فنی و تحویل</span><span class="ph-dur">۶ تا ۱۲ ماه</span></div><ul class="small"><li>ادغام در تیم‌های مهندسی؛ مبانی فنی (نیازی نیست کدنویس باشی ولی باید بفهمی).</li><li>اسکرام/Kانبان واقعی (نه فقط گواهی)؛ PSM I/II.</li><li><span class="l">The Phoenix Project</span> و <span class="l">Accelerate</span> (DORA).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۱ — تحویل جریان‌محور</span><span class="ph-dur">۱ تا ۲ سال</span></div><ul class="small"><li>معیارهای flow (cycle time, WIP)؛ Kanban systems.</li><li>تسهیل کارگاه‌ها؛ مدیریت ذینفعان.</li><li>DeliveryRadar را بساز.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۲ — برنامه و استراتژی</span><span class="ph-dur">۱ تا ۲ سال</span></div><ul class="small"><li>برنامه‌ریزی چندتیمی، وابستگی‌ها، مدیریت ریسک؛ OKR.</li><li>گزارش‌نویسی اجرایی؛ بودجه/ROI پایه.</li><li>PSM III / PMI-ACP.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۳ — بازار</span><span class="ph-dur">۲ تا ۳ ماه</span></div><ul class="small"><li>رزومه با «تحویل‌ها + اعداد تیم» (cycle time, predictability).</li><li>تمرین مصاحبه: سناریوی برنامه‌ریزی و تضاد اولویت.</li><li>سفارشی‌سازی برای TPM/Scrum Master/Delivery Manager هر آگهی.</li></ul></div></div>
+<div class="b-en" dir="ltr"><p class="small muted">Times are estimates; the key rule: <b>deliberate practice</b> (Cal Newport) &mdash; stretch slightly beyond your current ability every day.</p><div class="phase"><div class="ph-head"><span class="ph-name">Phase 0 &mdash; Foundations</span><span class="ph-dur">0&ndash;3 months</span></div><ul class="small"><li>Scrum/Agile basics (Scrum.org); applied Kanban.</li><li>Project management fundamentals (PMBOK/PRINCE2 Foundation).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 1 &mdash; Real experience</span><span class="ph-dur">3&ndash;6 months</span></div><ul class="small"><li>Manage a real project (even volunteer/open-source).</li><li>Risk and dependency management; stakeholder communication.</li><li>Jira/Asana/Monday (real use).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 2 &mdash; Specialization</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>Scale (SAFe/LeSS concepts); budget and capacity management.</li><li>Build DeliveryOS; data-driven reporting.</li><li>PMP/PSM II certification.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 3 &mdash; Market</span><span class="ph-dur">2&ndash;3 months</span></div><ul class="small"><li>Resume with project numbers (scope, time, cost, satisfaction).</li><li>Interview practice: crisis scenarios and prioritization.</li><li>Tailor per Technical PM/Delivery/Program Manager posting.</li></ul></div></div>
+
+<h2><span class="b-fa">&#128295; ساخت پروژه‌های نمونه‌کار</span><span class="b-en">&#128295; Building the portfolio projects</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">این پروژه‌ها همان‌هایی‌اند که در <a href="portfolio-projectmanager.html">صفحه نمونه‌کار</a> می‌بینی. بسازشان، مستند کن، روی GitHub واقعی‌ات منتشر کن:</p><h3>&#128736; DeliveryRadar</h3><ul class="small"><li>داده‌های Jira را بگیر؛ cycle time/WIP/throughput هر تیم محاسبه کن.</li><li>پیش‌بینی مونت‌کارلو (بازه با اطمینان 50/85%).</li><li>نقشه حرارتی وابستگی و ریسک؛ خروجی یک‌صفحه‌ای اجرایی.</li><li>راهنمای تسهیل جلسه هفتگی delivery review در README.</li></ul></div>
+<div class="b-en" dir="ltr"><p class="small">These are the projects on your <a href="portfolio-projectmanager.html">portfolio page</a>. Build them, document them, publish them on your real GitHub:</p><h3>&#128736; DeliveryOS</h3><ul class="small"><li>Risk register with scoring and automated escalation rules.</li><li>Dependency map visualization (team/feature/blocker).</li><li>Executive reports (traffic-light + trend) auto-generated.</li><li>Runbook: how to rescue a delayed project (your own case study).</li></ul></div>
+
+<h2><span class="b-fa">&#129504; داستان‌های STAR برای مصاحبه</span><span class="b-en">&#129504; STAR stories for interviews</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">گوگل و شرکت‌های بزرگ با مصاحبه ساختاریافته، «رهبری اضطراری» و «فروتنی فکری» را می‌سنجند. این‌ها را واقعی کن:</p><div class="star"><div class="q">&#10067; چطور قابلیت پیش‌بینی را از 54% به 89% رساندی؟</div><div class="a small"><b>STAR:</b> ذینفعان به تاریخ‌های تیم‌ها اعتماد نداشتند و فشار overtime بالا بود (S). تخمین مبتنی بر داده (Monte Carlo) و بازه اطمینان را جایگزین تاریخ‌های دقیق کردم (A). ظرف دو کوارتر، predictability از 54% به 89% رسید و فشار overtime 40% کم شد (R).</div></div><div class="star"><div class="q">&#10067; تضاد اولویت بین دو مدیر اجرایی؟</div><div class="a small">کارگاه ۹۰ دقیقه‌ای با trade-off مکتوب: هر اولویت یعنی چه چیزی انجام نشود. تصمیم را به سطح درست می‌برم و ثبت می‌کنم — TPM وظیفه‌اش شفاف‌سازی تصمیم است، نه پنهان‌کردنش.</div></div></div>
+<div class="b-en" dir="ltr"><p class="small">Google and top firms probe &ldquo;emergent leadership&rdquo; and &ldquo;intellectual humility&rdquo; in structured interviews. Make these your own:</p><div class="star"><div class="q">&#10067; How did you rescue a 2-month-delayed project?</div><div class="a small"><b>STAR:</b> inherited a critical project delayed 2 months and with team morale collapsed (S). I re-scoped with the business (MVP-first), mapped dependencies and removed blockers (A). Delivered with 9 days of delay; stakeholder satisfaction 4.6/5 (R).</div></div><div class="star"><div class="q">&#10067; How do you handle a developer missing deadlines?</div><div class="a small">First ask &ldquo;why&rdquo; &mdash; usually it&rsquo;s hidden dependency or unclear scope, not laziness. I remove the blocker, or re-scope. Punishment culture produces hidden delays; psychological safety produces honest forecasts.</div></div></div>
+
+<h2><span class="b-fa">&#9989; چک‌لیست نهایی پیش از ارسال</span><span class="b-en">&#9989; Final checklist before sending</span></h2>
+<div class="b-fa" dir="rtl"><ul class="check small"><li>تجربه واقعی همکاری با تیم فنی (حتی غیرمدیریتی)</li><li>گواهی‌های Scrum/PMI</li><li>معیارهای تحویل (نه فقط «جلسات») در رزومه</li><li>PDF چک شده</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="check small"><li>Real project numbers (on-time %, budget, satisfaction)</li><li>Certifications (PSM/CSM/PMP)</li><li>One real crisis-recovery story</li><li>Real contact details</li><li>PDF checked</li></ul></div>
+
+<h2><span class="b-fa">&#128680; خط قرمزها (هرگز!)</span><span class="b-en">&#128680; Red lines (never!)</span></h2>
+<div class="b-fa" dir="rtl"><ul class="dont small"><li>«مدیریت» را «کنترل مردم» معرفی نکن — خدمات به تیم است</li><li>بدون درک فنی وارد نقش TPM نشو</li><li>تاریخ‌های دقیق وعده نده (اولین درس حرفه‌ای)</li><li>درباره «تحویل موفق» تعریف کن با عدد، نه با احساس</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="dont small"><li>Don&rsquo;t write &ldquo;I managed the project&rdquo; &mdash; write &ldquo;I delivered X with Y result&rdquo;</li><li>Don&rsquo;t reduce PM to meetings and Gantt charts</li><li>Don&rsquo;t exaggerate budget numbers &mdash; they verify</li><li>Don&rsquo;t hide failures &mdash; recovery stories are gold</li></ul></div>
+
+<h2><span class="b-fa">&#128218; منابع پیشنهادی</span><span class="b-en">&#128218; Recommended resources</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li><span class="l">Accelerate</span> &mdash; Forsgren et al. (علم تحویل)</li><li><span class="l">The Phoenix Project</span> &mdash; Gene Kim</li><li><span class="l">Scrum: The Art of Doing Twice the Work</span> &mdash; Sutherland</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; قانون طلایی</div>
+<p class="small">«آن‌قدر خوب شو که نتوانند نادیده‌ات بگیرند.» (استیو مارتین، به‌نقل از <i>So Good They Can't Ignore You</i>) رزومه خوب، محصول جانبی مهارت خوب است.</p></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li><span class="l">Scrum: The Art of Doing Twice the Work in Half the Time</span> &mdash; Jeff Sutherland</li><li><span class="l">The Phoenix Project</span> &mdash; Kim et al.</li><li><span class="l">Crucial Conversations</span> &mdash; Patterson et al.</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; The golden rule</div>
+  <p class="small">&ldquo;Be so good they can&rsquo;t ignore you.&rdquo; (Steve Martin, via <i>So Good They Can&rsquo;t Ignore You</i>) A good resume is a by-product of good skills.</p></div></div>
+
+<div class="footer-nav">
+  <a class="btn primary" href="resume-projectmanager.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-projectmanager.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="00-index.html"><span class="b-fa">&larr; مدیریتی و معماری</span><span class="b-en">&larr; Management &amp; Architecture</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

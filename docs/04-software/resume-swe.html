@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Leila Nazari | Software Engineer | رزومه — Leila Nazari | مهندس نرم‌افزار</title>
+<meta name="description" content="Resume template for Software Engineer رزومه الگو برای مهندس نرم‌افزار">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs noprint"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">توسعه نرم‌افزار / Software Development</a> &rsaquo;
+<span class="b-fa">رزومه مهندس نرم‌افزار</span><span class="b-en">Resume: Software Engineer</span></div>
+<div class="noprint" style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+  <div class="role-switch">
+    <a class="btn gold" href="guide-swe.html"><span class="b-fa">&#128218; راهنمای صاحب رزومه</span><span class="b-en">&#128218; Owner&rsquo;s build guide</span></a>
+    <a class="btn" href="portfolio-swe.html"><span class="b-fa">&#128200; صفحه نمونه‌کار</span><span class="b-en">&#128200; Portfolio page</span></a>
+    <a class="btn" href="00-index.html"><span class="b-fa">گرایش‌های دیگر</span><span class="b-en">Other roles in track</span></a>
+  </div>
+  <div class="tiny muted"><span class="b-fa">خروجی PDF: کلیدهای Ctrl+P سپس «Save as PDF»</span><span class="b-en">PDF: press Ctrl+P then &ldquo;Save as PDF&rdquo;</span></div>
+</div>
+
+<div class="fit-box noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; این رزومه برای چه کسی مناسب است؟</div><p class="small">مناسب کسانی که می‌خواهند پایه‌های مهندسی‌شان محکم باشد و در هر صنعتی کار پیدا کنند. اگر از الگوریتم، طراحی تمیز و کد قابل‌نگهداری لذت می‌برید و می‌خواهید دروازه ورود به بهترین شرکت‌ها را باز کنید، این نقش کلاسیک برای شماست.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Who should aim for this resume?</div><p class="small">For people who want rock-solid engineering foundations and portability across industries. If algorithms, clean design and maintainable code excite you and you want a door into top companies, this classic role is yours.</p></div>
+</div>
+
+<div class="resume">
+  <div class="b-fa" dir="rtl"><h1 class="rname">Leila Nazari</h1><div class="r-title">مهندس نرم‌افزار | Java، Python، سیستم‌های توزیع‌شده</div><div class="r-contact">لندن، بریتانیا &nbsp;|&nbsp; +44 7700 900567 &nbsp;|&nbsp; <a href="mailto:leila.nazari@example.com">leila.nazari@example.com</a> &nbsp;|&nbsp; <a href="portfolio-swe.html">صفحه نمونه‌کار</a></div><div class="r-sect"><h2>خلاصه حرفه‌ای</h2><div class="r-summary"><p>مهندس نرم‌افزار با <strong>۴+ سال</strong> تجربه در تیم‌های پلتفرم و محصول. مالکیت میکروسرویس پرداخت با <strong>۹ میلیون پوند/ماه</strong> تراکنش، کاهش <strong>۶۸٪</strong> زمان استقرار و رشد ۳ مهندس جونیور تا استقلال.</p></div></div><div class="r-sect"><h2>مهارت‌های کلیدی</h2><div class="r-skills-row"><b>مبانی:</b> Java 17 &middot; Python &middot; Data structures &amp; algorithms &middot; Design patterns &middot; Clean architecture</div><div class="r-skills-row"><b>سیستم‌ها:</b> Kafka &middot; Redis &middot; PostgreSQL &middot; gRPC/REST &middot; Microservices</div><div class="r-skills-row"><b>ابزارها:</b> Git &middot; Docker &middot; Kubernetes &middot; CI/CD &middot; Grafana/Prometheus</div><div class="r-skills-row"><b>حرفه‌ای‌گری:</b> Code review &middot; TDD &middot; Documentation culture &middot; Incident response &middot; Mentoring</div></div><div class="r-sect"><h2>سوابق شغلی</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس نرم‌افزار</span><span class="r-job-meta"> &mdash; Helix Payments</span></div>
+    <div class="r-job-dates">2023 &ndash; Present</div></div><ul><li>مالکیت میکروسرویس بازپرداخت با <strong>۹ میلیون پوند/ماه</strong> تراکنش؛ ۶ ماه بدون حادثه severity-1 با تست قرارداد و rollout مرحله‌ای.</li><li>کاهش <strong>۶۸٪</strong> زمان استقرار (۴۲ &rarr; ۱۳ دقیقه) با موازی‌سازی pipeline CI و حذف تست‌های ناپایدار.</li><li>مربی‌گری ۳ مهندس جونیور؛ هر سه در اولین کوارتر مستقل قابلیت منتشر کردند (میانگین: <strong>۱۱ هفته</strong>).</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">مهندس نرم‌افزار جونیور</span><span class="r-job-meta"> &mdash; DataForge</span></div>
+    <div class="r-job-dates">2021 &ndash; 2023</div></div><ul><li>ساخت سرویس زمان‌بندی job داخلی (Java/Kafka) با پردازش <strong>۱.۲ میلیون job/روز</strong> و ۹۹.۹٪ تکمیل.</li><li>رفع دسته‌ای از باگ‌های خرابی داده (race در retry) که ~۴۰ تیکت پشتیبانی/کوارتر تولید می‌کرد؛ تیکت‌ها به زیر ۳ رسید.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">کارآموز مهندسی نرم‌افزار</span><span class="r-job-meta"> &mdash; CoreStack</span></div>
+    <div class="r-job-dates">2020</div></div><ul><li>اتوماسیون تریاژ رگرسیون تست با پایتون؛ صرفه‌جویی <strong>۶ ساعت/هفته</strong> تیم QA؛ دریافت پیشنهاد همکاری دائم.</li></ul></div></div><div class="r-sect"><h2>پروژه‌های منتخب</h2><div class="r-proj"><b>AlgoVisual</b> &mdash; مصورسازی تعاملی <strong>۳۰+ الگوریتم</strong> و ساختارداده &mdash; تسلط از طریق آموزش</div></div><div class="r-sect"><h2>تحصیلات</h2><div class="r-proj"><b>کارشناسی علوم کامپیوتر</b>, University of Manchester <span class="muted">(2017 &ndash; 2020)</span> &mdash; First Class Honours</div></div><div class="r-sect"><h2>گواهی‌نامه‌ها</h2><div class="r-note">Oracle Certified Professional: Java SE 17 (2023)</div></div></div>
+  <div class="b-en" dir="ltr"><h1 class="rname">Leila Nazari</h1><div class="r-title">Software Engineer | Java, Python, Distributed Systems</div><div class="r-contact">London, UK &nbsp;|&nbsp; +44 7700 900567 &nbsp;|&nbsp; <a href="mailto:leila.nazari@example.com">leila.nazari@example.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/leila-nazari">linkedin.com/in/leila-nazari</a> &nbsp;|&nbsp; <a href="portfolio-swe.html">Portfolio</a></div><div class="r-sect"><h2>Professional Summary</h2><div class="r-summary">Software engineer with <strong>4+ years</strong> across platform and product teams. Owned a payments microservice handling <strong>&pound;9M/month</strong>, reduced deployment time <strong>68%</strong>, and mentored 3 junior engineers to independence.</div></div><div class="r-sect"><h2>Core Skills</h2><div class="r-skills-row"><b>Core:</b> Java 17 &middot; Python &middot; Data structures &amp; algorithms &middot; Design patterns &middot; Clean architecture</div><div class="r-skills-row"><b>Systems:</b> Kafka &middot; Redis &middot; PostgreSQL &middot; gRPC/REST &middot; Microservices</div><div class="r-skills-row"><b>Tooling:</b> Git &middot; Docker &middot; Kubernetes &middot; CI/CD &middot; Grafana/Prometheus</div><div class="r-skills-row"><b>Craft:</b> Code review &middot; TDD &middot; Documentation culture &middot; Incident response &middot; Mentoring</div></div><div class="r-sect"><h2>Professional Experience</h2><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Software Engineer</span><span class="r-job-meta"> &mdash; Helix Payments,London</span></div>
+    <div class="r-job-dates">2023 &ndash; Present</div></div><ul><li>Own the refunds microservice processing <strong>&pound;9M/month</strong>; drove a 6-month streak of zero severity-1 incidents through contract tests and staged rollouts.</li><li>Cut deployment time <strong>68%</strong> (42 &rarr; 13 min) by parallelizing the CI pipeline and removing flaky tests.</li><li>Mentored 3 junior engineers; all three shipped independent features within their first quarter (average: <strong>11 weeks</strong>).</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Junior Software Engineer</span><span class="r-job-meta"> &mdash; DataForge,London</span></div>
+    <div class="r-job-dates">2021 &ndash; 2023</div></div><ul><li>Built an internal job-scheduling service (Java/Kafka) processing <strong>1.2M jobs/day</strong> with 99.9% completion.</li><li>Fixed a class of data-corruption bugs (race in retries) that had produced ~<strong>40 support tickets/quarter</strong>; tickets fell to under 3.</li></ul></div><div class="r-job"><div class="r-job-head">
+    <div><span class="r-job-title">Software Engineering Intern</span><span class="r-job-meta"> &mdash; CoreStack,London</span></div>
+    <div class="r-job-dates">2020</div></div><ul><li>Automated regression-test triage in Python, saving QA team <strong>6 hours/week</strong>; received return offer.</li></ul></div></div><div class="r-sect"><h2>Selected Projects</h2><div class="r-proj"><b>AlgoVisual</b> &mdash; Interactive algorithm visualizations (<strong>30+ algorithms</strong>) &mdash; mastery through teaching</div></div><div class="r-sect"><h2>Education</h2><div class="r-proj"><b>BSc Computer Science</b>, University of Manchester <span class="muted">(2017 &ndash; 2020)</span> &mdash; First Class Honours</div></div><div class="r-sect"><h2>Certifications</h2><div class="r-note">Oracle Certified Professional: Java SE 17 (2023)</div></div></div>
+</div>
+
+<div class="callout warn noprint">
+  <div class="b-fa" dir="rtl"><div class="tag">&#9888; برای صاحب رزومه</div>
+  <p class="small">این رزومه یک <b>الگوی هدف</b> است؛ پرسونا، شرکت‌ها و اعداد آن تخیلی‌اند. قرار نیست کپی و ارسال شود!
+  راهنمای کنار دستی (<a href="guide-swe.html">راهنمای ساخت</a>) دقیقاً توضیح می‌دهد چطور هر خط را با تلاش واقعی بسازید &mdash; بدون دروغ.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#9888; For the resume owner</div>
+  <p class="small">This is a <b>target template</b>; the persona, companies and numbers are fictional. Do not copy-send it!
+  The <a href="guide-swe.html">build guide</a> explains exactly how to earn every line through real work &mdash; without lying.</p></div>
+</div>
+
+<div class="footer-nav noprint">
+  <a class="btn primary" href="guide-swe.html"><span class="b-fa">قدم بعدی: راهنمای ساخت</span><span class="b-en">Next: the build guide</span></a>
+  <a class="btn" href="portfolio-swe.html"><span class="b-fa">نمونه‌کارها</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="resume-qa.html"><span class="b-fa">رزومه بعدی &larr;</span><span class="b-en">Next resume &rarr;</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

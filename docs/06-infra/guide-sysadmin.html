@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Guide — Systems Administrator | راهنمای ساخت — مدیر سیستم / سرور</title>
+<meta name="description" content="Complete build guide for the Systems Administrator resume راهنمای کامل ساخت رزومه مدیر سیستم / سرور">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{
+  --navy:#16324f; --navy2:#245074; --ink:#1d2a36; --muted:#5c6b7a;
+  --line:#dbe3ea; --accent:#b07d2b; --accent2:#c9a227; --bg:#edf1f5;
+  --good:#1e7a46; --warn:#b3541e; --chip:#eef3f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Vazirmatn','Tahoma','Segoe UI',Arial,sans-serif;line-height:1.9;}
+html[lang="en"] body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;}
+html[lang="fa"] .b-en{display:none !important;}
+html[lang="en"] .b-fa{display:none !important;}
+a{color:var(--navy2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.wrap{max-width:960px;margin:26px auto;background:#fff;border-radius:12px;
+  box-shadow:0 10px 34px rgba(18,42,68,.14);padding:42px 52px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:26px;}
+.brand{font-weight:700;color:var(--navy);font-size:1.06rem;display:flex;align-items:center;gap:10px;}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;font-weight:700;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;align-items:center;}
+.topnav a{color:var(--muted);font-weight:500;}
+.topnav a:hover{color:var(--navy);}
+.lang-btn{cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+  border-radius:8px;padding:5px 14px;font-size:.82rem;font-weight:700;font-family:inherit;}
+.lang-btn:hover{background:var(--navy2);}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px;}
+.crumbs a{color:var(--navy2);}
+h1{font-size:1.72rem;line-height:1.5;color:var(--navy);margin:.2em 0 .35em;}
+h2{font-size:1.18rem;color:var(--navy);margin:1.8em 0 .7em;}
+h3{font-size:1.02rem;color:var(--navy2);margin:1.3em 0 .5em;}
+p{margin:.55em 0;}
+ul{margin:.45em 0 .8em;padding-inline-start:1.35em;}
+li{margin:.28em 0;}
+.sect-title{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  border-bottom:1.5px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:700;}
+.muted{color:var(--muted);}
+.small{font-size:.86rem;}
+.tiny{font-size:.78rem;}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:12px;
+  padding:34px 38px;margin:-6px 0 26px;}
+.hero h1{color:#fff;margin:.1em 0 .3em;}
+.hero p{color:#d7e4ef;margin:.35em 0;}
+.hero .stat-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.hero .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:9px;
+  padding:9px 16px;font-size:.85rem;}
+.hero .stat b{font-size:1.15rem;display:block;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0;}
+.card{border:1px solid var(--line);border-radius:11px;padding:18px 19px;background:#fff;
+  transition:box-shadow .15s ease, transform .15s ease;}
+.card:hover{box-shadow:0 8px 22px rgba(18,42,68,.12);transform:translateY(-2px);}
+.card h3{margin:.15em 0 .4em;}
+.card .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+.btn{display:inline-block;border-radius:8px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--navy2);color:var(--navy2);background:#fff;}
+.btn:hover{background:var(--navy2);color:#fff;text-decoration:none;}
+.btn.primary{background:var(--navy);color:#fff;}
+.btn.primary:hover{background:var(--navy2);}
+.btn.gold{border-color:var(--accent);color:var(--accent);}
+.btn.gold:hover{background:var(--accent);color:#fff;}
+.chip{display:inline-block;background:var(--chip);color:var(--navy);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:500;}
+.callout{border-inline-start:4px solid var(--navy2);background:#f7f9fb;border-radius:8px;
+  padding:14px 18px;margin:16px 0;}
+.callout.tip{border-color:var(--good);}
+.callout.warn{border-color:var(--warn);}
+.callout.gold{border-color:var(--accent2);}
+.callout .tag{font-weight:700;font-size:.83rem;color:var(--navy);}
+table.simple{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+table.simple th,table.simple td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top;}
+table.simple th{background:var(--chip);color:var(--navy);font-size:.85rem;}
+.phase{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:15px 0;background:#fff;}
+.phase .ph-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+.phase .ph-name{font-weight:700;color:var(--navy);}
+.phase .ph-dur{font-size:.8rem;background:var(--chip);border-radius:999px;padding:2px 11px;color:var(--navy2);font-weight:600;}
+.check li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.check{padding-inline-start:.2em;}
+.check li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700;}
+.dont li{list-style:none;position:relative;padding-inline-start:1.7em;}
+.dont{padding-inline-start:.2em;}
+.dont li::before{content:"\2715";position:absolute;inset-inline-start:0;color:var(--warn);font-weight:700;}
+.star{border:1px solid var(--line);border-radius:11px;padding:16px 19px;margin:13px 0;background:#f7f9fb;}
+.star .q{font-weight:700;color:var(--navy);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}.wrap{padding:26px 20px;margin:10px;}}
+.divider{height:1px;background:var(--line);margin:26px 0;}
+.role-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.tagline{color:var(--muted);font-size:1.02rem;margin:.1em 0 .6em;}
+/* ---------- resume (print friendly) ---------- */
+.resume{border:1px solid var(--line);border-radius:10px;padding:38px 42px;background:#fff;}
+.resume .b-en{direction:ltr;text-align:left;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;color:#222;}
+.resume .b-fa{direction:rtl;text-align:right;line-height:1.9;}
+.resume h1.rname{font-size:1.55rem;letter-spacing:.02em;margin:0;color:#12263a;}
+.resume .b-en h1.rname{text-transform:uppercase;}
+.resume .r-title{font-size:1.02rem;color:#35506b;font-weight:600;margin:2px 0 6px;}
+.resume .r-contact{font-size:.82rem;color:#4b5c6d;margin:2px 0 4px;}
+.resume .r-contact a{color:#2c5580;}
+.resume .r-sect{margin-top:20px;}
+.resume .r-sect h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d2b;
+  border-bottom:1.4px solid #cfd8e0;padding-bottom:5px;margin:0 0 10px;}
+.resume .r-summary{font-size:.92rem;color:#2a3b4c;}
+.resume .r-job{margin:13px 0 4px;}
+.resume .r-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;}
+.resume .r-job-title{font-weight:700;font-size:.97rem;color:#12263a;}
+.resume .r-job-meta{font-size:.84rem;color:#4b5c6d;}
+.resume .r-job-dates{font-size:.82rem;color:#5c6b7a;white-space:nowrap;}
+.resume ul{margin:5px 0 2px;padding-inline-start:1.15em;}
+.resume li{margin:3px 0;font-size:.895rem;color:#2a3b4c;}
+.resume li::marker{color:#b07d2b;}
+.resume .r-skills-row{margin:5px 0;font-size:.875rem;}
+.resume .r-skills-row b{color:#12263a;}
+.resume .r-proj{margin:8px 0;font-size:.885rem;}
+.resume .r-proj b{color:#12263a;}
+.resume .r-note{font-size:.84rem;}
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;margin:0;padding:0;max-width:none;}
+  .topbar,.footer,.noprint{display:none !important;}
+  .resume{border:none;border-radius:0;padding:0;}
+  a{color:#222;}
+  .resume .r-sect{break-inside:avoid;}
+  .r-job{break-inside:avoid;}
+}
+.footer{max-width:960px;margin:8px auto 34px;padding:0 22px;color:var(--muted);font-size:.82rem;}
+.footer .f-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px;}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;}
+.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.sim-badge{display:inline-block;background:#fff4dd;color:#8a5a12;border:1px solid #e3c98a;
+  border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;}
+.repo{border:1px solid var(--line);border-radius:11px;margin:18px 0;overflow:hidden;}
+.repo .repo-head{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 19px;}
+.repo .repo-head b{font-size:1.02rem;color:var(--navy2);}
+.repo .repo-body{padding:17px 20px;}
+.repo .repo-foot{border-top:1px dashed var(--line);padding:12px 20px;background:#fcfdfe;}
+.star-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px;}
+.stat-mini{background:var(--chip);border-radius:8px;padding:5px 12px;font-size:.78rem;color:var(--navy);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;}
+.qa{margin:11px 0;}
+.qa .a{color:#33475b;}
+.fit-box{border:1.5px solid var(--accent2);border-radius:11px;padding:18px 20px;margin:18px 0;background:#fffdf5;}
+.fit-box .tag{font-weight:700;color:#8a5a12;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand"><span class="logo">CV</span><span class="b-fa">کارخانه رزومه مهندسی کامپیوتر</span><span class="b-en">Computer Engineering Resume Kit</span></div>
+  <div class="topnav">
+    <a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">مصاحبه</span><span class="b-en">Interviews</span></a>
+    <button id="langbtn" class="lang-btn" onclick="toggleLang()">&#1601;&#1575;&#1585;&#1587;&#1740;</button>
+  </div>
+</div>
+<div class="crumbs"><a href="../00-index.html"><span class="b-fa">خانه</span><span class="b-en">Home</span></a> &rsaquo;
+<a href="00-index.html">شبکه و زیرساخت / Networks &amp; Infrastructure</a> &rsaquo;
+<span class="b-fa">راهنمای ساخت مدیر سیستم / سرور</span><span class="b-en">Build guide: Systems Administrator</span></div>
+
+<h1><span class="b-fa">&#128218; راهنمای صاحب رزومه: مدیر سیستم / سرور</span><span class="b-en">&#128218; Owner&rsquo;s Build Guide: Systems Administrator</span></h1>
+<p class="tagline">
+  <span class="b-fa">الگوی شما: <b>Farid Karimi</b> &mdash; Systems Administrator</span>
+  <span class="b-en">Your model persona: <b>Farid Karimi</b> &mdash; مدیر سیستم / سرور</span>
+  &nbsp;<a class="btn primary" href="resume-sysadmin.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-sysadmin.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+</p>
+
+<div class="callout gold">
+  <div class="b-fa" dir="rtl"><div class="tag">&#127919; فلسفه این راهنما</div>
+  <p class="small">این رزومه «عکسی از آینده» است. تو قرار نیست امروز صاحبش باشی؛ قرار است <b>۶ تا ۱۲ ماه</b> طبق همین راهنما تمرین کنی،
+  پروژه بسازی و سپس با صداقت کامل، همین رزومه را با دستاوردهای <b>واقعی خودت</b> پر کنی. آمار و اسامی تخیلی‌اند؛ <b>مسیر</b> واقعی است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#127919; The philosophy of this guide</div>
+  <p class="small">This resume is a photo of your future self. You are not supposed to own it today &mdash; you are supposed to spend <b>6&ndash;12 months</b> practicing,
+  building projects, and then filling these lines with your <b>real achievements</b>, honestly. Names and stats are fictional; the <b>path</b> is real.</p></div>
+</div>
+
+<div class="fit-box">
+  <div class="b-fa" dir="rtl"><div class="tag">&#129517; آیا این مسیر برای توست؟</div><p class="small">مناسب کسانی که از «نگه داشتن چیزها در حال اجرا» رضایت می‌گیرند و ذهن عملیاتی دارند. اگر از لینوکس/ویندوز، مجازی‌سازی و اتوماسیون لذت می‌برید و به مستندسازی اهمیت می‌دهید، مدیریت سیستم دروازه ورود پایدار به IT است.</p></div>
+  <div class="b-en" dir="ltr"><div class="tag">&#129517; Is this path for you?</div><p class="small">For people who find satisfaction in &ldquo;keeping things running&rdquo; with an operations mindset. If Linux/Windows, virtualization and automation excite you and you value documentation, systems administration is a stable gateway into IT.</p></div>
+</div>
+
+<h2><span class="b-fa">&#128161; چرا رزومه الگو این‌طور نوشته شده؟</span><span class="b-en">&#128161; Why is the target resume written this way?</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li>مدیر سیستم «قابلیت اطمینان» را می‌فروشد؛ رزومه با uptime، بازیابی و صرفه‌جویی عددی نوشته شده — نه فهرست سرورها.</li><li>داستان باج‌افزار + بازیابی، نمونه واقعی «وجدان کاری و مالکیت» (Googleyness باک) است.</li><li>پروژه ServerSentinel دقیقاً درد هر تیم operations را حل می‌کند: بکاپی که restore نشده، بکاپ نیست.</li></ul>
+<div class="callout"><div class="tag">اصول ثابت در همه رزومه‌های این مجموعه</div>
+<ul class="small"><li><b>فرمول X&ndash;Y&ndash;Z</b> (باق): هر بولت = دستاورد + مقایسه + روش، با عدد.</li><li><b>قانون ۷.۴ ثانیه</b> (Ladders): خلاصه بالای صفحه، عناوین بولد، چیدمان تمیز.</li><li><b>بدون صفت توخالی</b> (HBR): به‌جای «نتیجه‌گرا»، مثال و عدد بیاور.</li><li><b>شواهد نه ادعا</b> (Schmidt &amp; Hunter): نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام.</li><li><b>سفارشی‌سازی برای هر آگهی</b> (HBS ۲۰۲۱): کلمات کلیدی آگهی را بازتاب بده.</li></ul></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li>Sysadmins sell &ldquo;reliability&rdquo;; the resume quantifies uptime, recovery and savings &mdash; not server lists.</li><li>The ransomware + recovery story is a real example of &ldquo;conscientiousness and ownership&rdquo; (Bock&rsquo;s Googleyness).</li><li>ServerSentinel solves every ops team&rsquo;s pain: an untested backup is not a backup.</li></ul>
+<div class="callout"><div class="tag">Standards used in every resume of this kit</div>
+<ul class="small"><li><b>The X&ndash;Y&ndash;Z formula</b> (Bock): every bullet = accomplishment + comparison + method, with numbers.</li><li><b>The 7.4-second rule</b> (Ladders): summary on top, bold titles, clean layout.</li><li><b>No hollow adjectives</b> (HBR): show examples and numbers instead of &ldquo;results-driven&rdquo;.</li><li><b>Evidence over claims</b> (Schmidt &amp; Hunter): real work samples are the strongest hiring predictor.</li><li><b>Tailor per posting</b> (HBS 2021): mirror each job ad&rsquo;s keywords.</li></ul></div></div>
+
+<h2><span class="b-fa">&#127758; داستان این پرسونا (الگوی مسیر)</span><span class="b-en">&#127758; The persona&rsquo;s story (path model)</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">فرید از تیکت‌های پشتیبانی شروع کرد و در همان سال‌ها فهمید «سیستم‌ها وقتی مطمئن‌اند که قابل بازسازی باشند». هنگام حمله باج‌افزار ۲۰۱۹، تیمش به‌لطف تمرین‌های ماهانه بازیابی، ظرف کمتر از ۴ ساعت داده از دست داد. همان تجربه، مسیر او را ساخت: قابلیت اطمینان به‌عنوان فرهنگ. الگوی فرید: مستندسازی و تمرین بازیابی را جدی بگیر — کارهای «کسل‌کننده‌ای» که شغل‌ها را نگه می‌دارند.</p></div>
+<div class="b-en" dir="ltr"><p class="small">Farid started with support tickets and learned &ldquo;systems are reliable when they are rebuildable&rdquo;. During the 2019 ransomware attack, his team lost under 4 hours of data thanks to monthly restore drills. That experience shaped his path: reliability as culture. Farid&rsquo;s pattern: take documentation and restore drills seriously &mdash; the &ldquo;boring&rdquo; work that saves jobs.</p></div>
+
+<h2><span class="b-fa">&#128694; نقشه راه یادگیری</span><span class="b-en">&#128694; Learning roadmap</span></h2>
+<div class="b-fa" dir="rtl"><p class="small muted">زمان‌ها تخمینی‌اند؛ مهم‌ترین قانون: <b>تمرین عمدی</b> (Cal Newport) — هر روز کمی فراتر از توان فعلی.</p><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۰ — لینوکس و ویندوز</span><span class="ph-dur">۰ تا ۳ ماه</span></div><ul class="small"><li>لینوکس از پایه تا ادمین (LPIC-1/ RHCSA مطالب)؛ Bash.</li><li>ویندوز سرور و Active Directory پایه؛ شبکه کاربردی.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۱ — عملیات حرفه‌ای</span><span class="ph-dur">۳ تا ۵ ماه</span></div><ul class="small"><li>مانیتورینگ (Zabbix/Prometheus)، لاگ‌گیری، بکاپ و بازیابی (restic/Veeam).</li><li>مجازی‌سازی (KVM/VMware)؛ استوریج پایه.</li><li>خانه آزمایشی: ۳ سرور مجازی با Ansible.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۲ — اتوماسیون و امنیت</span><span class="ph-dur">۳ تا ۵ ماه</span></div><ul class="small"><li>Ansible + PowerShell/Bash اتوماسیون؛ سخت‌سازی CIS.</li><li>ServerSentinel را بساز.</li><li>ITIL پایه (incident/problem/change).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">فاز ۳ — بازار</span><span class="ph-dur">۲ تا ۳ ماه</span></div><ul class="small"><li>رزومه با uptime/بازیابی/صرفه‌جویی؛ گواهی‌نامه‌ها.</li><li>تمرین مصاحبه: سناریوی بازیابی فاجعه و عیب‌یابی سرور.</li><li>سفارشی‌سازی برای Linux/Windows/Cloud-ops هر آگهی.</li></ul></div></div>
+<div class="b-en" dir="ltr"><p class="small muted">Times are estimates; the key rule: <b>deliberate practice</b> (Cal Newport) &mdash; stretch slightly beyond your current ability every day.</p><div class="phase"><div class="ph-head"><span class="ph-name">Phase 0 &mdash; Linux &amp; Windows</span><span class="ph-dur">0&ndash;3 months</span></div><ul class="small"><li>Linux from basics to admin (LPIC-1/RHCSA material); Bash.</li><li>Windows Server and Active Directory basics; applied networking.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 1 &mdash; Professional ops</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>Monitoring (Zabbix/Prometheus), logging, backup &amp; recovery (restic/Veeam).</li><li>Virtualization (KVM/VMware); storage basics.</li><li>Home lab: 3 VMs with Ansible.</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 2 &mdash; Automation &amp; security</span><span class="ph-dur">3&ndash;5 months</span></div><ul class="small"><li>Ansible + PowerShell/Bash automation; CIS hardening.</li><li>Build ServerSentinel.</li><li>ITIL basics (incident/problem/change).</li></ul></div><div class="phase"><div class="ph-head"><span class="ph-name">Phase 3 &mdash; Market</span><span class="ph-dur">2&ndash;3 months</span></div><ul class="small"><li>Resume with uptime/recovery/savings; certifications.</li><li>Interview practice: disaster-recovery and server-troubleshooting scenarios.</li><li>Tailor per Linux/Windows/Cloud-ops posting.</li></ul></div></div>
+
+<h2><span class="b-fa">&#128295; ساخت پروژه‌های نمونه‌کار</span><span class="b-en">&#128295; Building the portfolio projects</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">این پروژه‌ها همان‌هایی‌اند که در <a href="portfolio-sysadmin.html">صفحه نمونه‌کار</a> می‌بینی. بسازشان، مستند کن، روی GitHub واقعی‌ات منتشر کن:</p><h3>&#128736; ServerSentinel</h3><ul class="small"><li>جمع‌آوری موجودیت (SSH/WinRM) با baseline اعلانی YAML.</li><li>گزارش drift (diff) + متریک‌های Prometheus.</li><li>هارنس تست بازیابی بکاپ (بازیابی در محیط ایزوله، تست کارکرد، جمع‌کردن).</li><li>خروجی snapshot انطباق + مثال runbook در README.</li></ul></div>
+<div class="b-en" dir="ltr"><p class="small">These are the projects on your <a href="portfolio-sysadmin.html">portfolio page</a>. Build them, document them, publish them on your real GitHub:</p><h3>&#128736; ServerSentinel</h3><ul class="small"><li>Inventory collector (SSH/WinRM) with declarative baseline YAML.</li><li>Drift reporting (diffs) + Prometheus metrics.</li><li>Backup restore-test harness (restore in isolation, run checks, tear down).</li><li>Compliance snapshot export + runbook example in README.</li></ul></div>
+
+<h2><span class="b-fa">&#129504; داستان‌های STAR برای مصاحبه</span><span class="b-en">&#129504; STAR stories for interviews</span></h2>
+<div class="b-fa" dir="rtl"><p class="small">گوگل و شرکت‌های بزرگ با مصاحبه ساختاریافته، «رهبری اضطراری» و «فروتنی فکری» را می‌سنجند. این‌ها را واقعی کن:</p><div class="star"><div class="q">&#10067; داستان بازیابی از باج‌افزار؟</div><div class="a small"><b>STAR:</b> در سال ۲۰۱۹ سرورهای فایل باج‌افزاری شدند (S). طبق طرح 3-2-1 و تمرین‌های ماهانه restore، از آخرین اسنپ‌شات سالم بازیابی کردیم (A). زیر ۴ ساعت داده از دست رفت و کسب‌وکار همان روز از سر گرفته شد (R). بعداً drillها را به فرهنگ تیم تبدیل کردم.</div></div><div class="star"><div class="q">&#10067; بزرگ‌ترین بهینه‌سازی‌ات؟</div><div class="a small">مهاجرت ۱۸۰ ماشین مجازی از VMware به KVM بدون downtime غیرمنتظره — 47k پوند/سال صرفه‌جویی. کلید موفقیت: مهاجرت مرحله‌ای + رول‌بک آزمایش‌شده برای هر مرحله.</div></div></div>
+<div class="b-en" dir="ltr"><p class="small">Google and top firms probe &ldquo;emergent leadership&rdquo; and &ldquo;intellectual humility&rdquo; in structured interviews. Make these your own:</p><div class="star"><div class="q">&#10067; The ransomware recovery story?</div><div class="a small"><b>STAR:</b> in 2019 file servers got ransomware (S). Per the 3-2-1 plan and monthly restore drills, we recovered from the last clean snapshot (A). Under 4 hours of data lost and business resumed same day (R). Drills then became team culture.</div></div><div class="star"><div class="q">&#10067; Your biggest optimization?</div><div class="a small">Migrating 180 VMs from VMware to KVM with zero unexpected downtime &mdash; &pound;47k/year saved. The key: phased migration + tested rollback per phase.</div></div></div>
+
+<h2><span class="b-fa">&#9989; چک‌لیست نهایی پیش از ارسال</span><span class="b-en">&#9989; Final checklist before sending</span></h2>
+<div class="b-fa" dir="rtl"><ul class="check small"><li>آزمایشگاه خانگی (HomeLab) داری و می‌توانی نشانش بدهی</li><li>تجربه بازیابی واقعی (حتی آزمایشگاهی) مستند است</li><li>گواهی‌نامه‌ها</li><li>برنامه‌نویسی اسکریپتی واقعاً بلدی</li><li>PDF چک شده</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="check small"><li>HomeLab exists and you can show it</li><li>Real recovery experience (even lab) documented</li><li>Certifications</li><li>Genuine scripting ability</li><li>PDF checked</li></ul></div>
+
+<h2><span class="b-fa">&#128680; خط قرمزها (هرگز!)</span><span class="b-en">&#128680; Red lines (never!)</span></h2>
+<div class="b-fa" dir="rtl"><ul class="dont small"><li>«بکاپ دارم» ننویس بدون تجربه restore</li><li>فهرست سیستم‌عامل‌ها بدون تأثیر ننویس</li><li>در مصاحبه، downtimeها را پنهان نکن — نحوه مدیریتشان مهم است</li><li>documentation را کار پیش‌پاافتاده ندان — همان استخدامت می‌کند</li></ul></div>
+<div class="b-en" dir="ltr"><ul class="dont small"><li>Don&rsquo;t write &ldquo;I have backups&rdquo; without restore experience</li><li>Don&rsquo;t list OSes without impact</li><li>Don&rsquo;t hide downtimes in interviews &mdash; how you handled them matters</li><li>Don&rsquo;t treat documentation as trivial &mdash; it is what hires you</li></ul></div>
+
+<h2><span class="b-fa">&#128218; منابع پیشنهادی</span><span class="b-en">&#128218; Recommended resources</span></h2>
+<div class="b-fa" dir="rtl"><ul class="small"><li><span class="l">The Linux Command Line</span> &mdash; William Shotts (رایگان)</li><li><span class="l">UNIX and Linux System Administration Handbook</span> &mdash; Nemeth et al.</li><li><span class="l">The Practice of System and Network Administration</span> &mdash; Limoncelli</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; قانون طلایی</div>
+<p class="small">«آن‌قدر خوب شو که نتوانند نادیده‌ات بگیرند.» (استیو مارتین، به‌نقل از <i>So Good They Can't Ignore You</i>) رزومه خوب، محصول جانبی مهارت خوب است.</p></div></div>
+<div class="b-en" dir="ltr"><ul class="small"><li><span class="l">The Linux Command Line</span> &mdash; William Shotts</li><li><span class="l">UNIX and Linux System Administration Handbook</span> &mdash; Nemeth et al.</li><li><span class="l">The Practice of System and Network Administration</span> &mdash; Limoncelli</li><li><span class="l">Work Rules!</span> &mdash; Bock</li></ul>
+<div class="callout tip"><div class="tag">&#128170; The golden rule</div>
+  <p class="small">&ldquo;Be so good they can&rsquo;t ignore you.&rdquo; (Steve Martin, via <i>So Good They Can&rsquo;t Ignore You</i>) A good resume is a by-product of good skills.</p></div></div>
+
+<div class="footer-nav">
+  <a class="btn primary" href="resume-sysadmin.html"><span class="b-fa">رزومه الگو</span><span class="b-en">Target resume</span></a>
+  <a class="btn" href="portfolio-sysadmin.html"><span class="b-fa">نمونه‌کار</span><span class="b-en">Portfolio</span></a>
+  <a class="btn" href="00-index.html"><span class="b-fa">&larr; شبکه و زیرساخت</span><span class="b-en">&larr; Networks &amp; Infrastructure</span></a>
+</div>
+
+</div>
+<div class="footer">
+  <div class="f-links">
+    <a href="../00-index.html">&#127968; <span class="b-fa">خانه</span><span class="b-en">Home</span></a>
+    <a href="../01-principles.html"><span class="b-fa">اصول علمی</span><span class="b-en">Science</span></a>
+    <a href="../02-resources.html"><span class="b-fa">منابع یادگیری</span><span class="b-en">Resources</span></a>
+    <a href="../03-interview.html"><span class="b-fa">آمادگی مصاحبه</span><span class="b-en">Interviews</span></a>
+  </div>
+  <div><span class="b-fa">مجموعه رزومه مهندسی کامپیوتر &mdash; ساخته‌شده بر اساس پژوهش‌های معتبر استخدام. تمام پرسوناها، شرکت‌ها و آمار تخیلی و آموزشی‌اند.</span>
+  <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
+</div>
+<script>
+(function(){
+  var lang = localStorage.getItem('rk-lang');
+  if(lang !== 'en' && lang !== 'fa'){ lang = 'en'; }
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+    localStorage.setItem('rk-lang', l);
+    var b = document.getElementById('langbtn');
+    if(b){ b.textContent = (l === 'fa') ? 'English' : '\u0641\u0627\u0631\u0633\u06CC'; }
+  }
+  window.toggleLang = function(){
+    setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  };
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
