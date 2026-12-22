@@ -33,7 +33,7 @@ TR = {
   'story':'Arman started at a small shop in Manchester; his first automation (removing 3 hours of manual work) taught him that &ldquo;code is a tool for solving people&rsquo;s problems&rdquo;. At Vantage Analytics he learned what reliable systems really mean (61% fewer on-call incidents), and at Helix Payments he led event-driven architecture. The key to his path: every step built &ldquo;career capital&rdquo; (Newport) &mdash; from simple automation to payment-system architecture. You can start from wherever you are; the path is not linear, but the pattern is the same.',
   'whys':['Every bullet uses the <b>X&ndash;Y&ndash;Z</b> formula (Bock): accomplishment + comparison (1.9s&rarr;520ms) + method (Kafka/Go) &mdash; not just &ldquo;responsible for API development&rdquo;.',
     'The top summary delivers numeric value in 30 words (HBR&rsquo;s 20&ndash;30-word rule); that is what a recruiter sees in the first 7 seconds.',
-    'Two open-source projects with full READMEs are exactly the &ldquo;evidence&rdquo; Schmidt &amp; Hunter name as the strongest hiring predictor.',
+    'Two open-source projects with full READMEs give an interviewer real work to look at and ask about.',
     'Skills are grouped, not a long list &mdash; making the 7.4-second scan easy (Ladders study).'],
   'path':[
    {'phase':'Phase 0 &mdash; Foundations','dur':'0&ndash;2 months','items':[
