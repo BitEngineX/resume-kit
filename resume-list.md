@@ -1,16 +1,15 @@
-# لیست رزومه‌ها — حوزه‌های شغلی مهندسی کامپیوتر
+# لیست رزومه‌ها: حوزه‌های شغلی مهندسی کامپیوتر
 
 > این لیست به عنوان مرجع انواع رزومه‌های قابل ساخت برای مهندس کامپیوتر نگهداری می‌شود.
-> (بدون بخش‌های تحقیق/آموزش و مسیرهای مستقل — به انتخاب کاربر)
 
 ## 💻 توسعه نرم‌افزار
-- توسعه‌دهنده بک‌اند (Backend Developer) — مثلاً با Python، Java، Node.js، Go
-- توسعه‌دهنده فرانت‌اند (Frontend Developer) — React، Vue، Angular
+- توسعه‌دهنده بک‌اند (Backend Developer): مثلاً با Python، Java، Node.js، Go
+- توسعه‌دهنده فرانت‌اند (Frontend Developer): React، Vue، Angular
 - توسعه‌دهنده فول‌استک (Full-Stack Developer)
-- توسعه‌دهنده موبایل (Mobile Developer) — Android، iOS، Flutter، React Native
+- توسعه‌دهنده موبایل (Mobile Developer): Android، iOS، Flutter، React Native
 - مهندس نرم‌افزار (Software Engineer)
 - مهندس تست / تضمین کیفیت (QA / Test Engineer)
-- مهندس DevOps / SRE — CI/CD، Docker، Kubernetes
+- مهندس DevOps / SRE: CI/CD، Docker، Kubernetes
 - مهندس امنیت نرم‌افزار (Application Security)
 
 ## 📊 داده و هوش مصنوعی
@@ -23,7 +22,7 @@
 ## 🌐 شبکه و زیرساخت
 - مهندس شبکه (Network Engineer)
 - مدیر سیستم / سرور (System Administrator)
-- مهندس ابری (Cloud Engineer) — AWS، Azure، GCP
+- مهندس ابری (Cloud Engineer): AWS، Azure، GCP
 - مهندس امنیت شبکه (Cybersecurity / SOC Analyst)
 - کارشناس پشتیبانی فنی / Help Desk
 

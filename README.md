@@ -1,71 +1,78 @@
 # Computer Engineering Resume Kit
 
-### A free, bilingual (English / فارسی) resume kit for breaking into tech — 30 roles across 6 career tracks.
+Model resumes, build guides and portfolio pages for 30 computer engineering roles in 6 tracks, in English and Persian.
 
-Each role comes with a **target resume**, an **owner's guide** (learning roadmap, portfolio build instructions, STAR interview stories), and a **portfolio page** you can actually build. Everything is fully bilingual: use the **فارسی / English** button in the top bar of every page.
+**Site:** <https://bitenginex.github.io/resume-kit/>
 
-> 🎯 **The goal is to become the person who deserves that resume — never to copy or lie.**
-> Every persona, company and number is fictional and educational. Simulated projects replace fake GitHub links with *full self-build instructions*.
+[![CI](https://github.com/BitEngineX/resume-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/BitEngineX/resume-kit/actions/workflows/ci.yml)
 
----
+Each role has three pages:
 
-## 🚀 Quick start
+1. **Target resume:** a model resume with numbers. The samples are set in London.
+2. **Owner's guide:** the story behind it, a four-phase learning roadmap, how to build each portfolio project, STAR interview stories, a final checklist, things never to do, and a book list.
+3. **Portfolio page:** a mock project showcase with instructions for building every project yourself.
 
-- **Live site:** <https://bitenginex.github.io/resume-kit/> *(enable GitHub Pages → main → `/docs` if not active yet)*
-- **Offline:** open [`docs/00-index.html`](docs/00-index.html) in your browser.
+Shared pages cover resume principles, learning resources (including help choosing a track) and interview preparation. The button at the top of each page switches between English and Persian.
 
-**How to use it:** pick a track → read *"Which track is for me?"* at the bottom of the category page → open the target resume → follow the owner's guide → build the portfolio projects for real.
+The resumes are targets to practise towards, not text to copy. Every person, company and number in them is made up.
 
-## 📂 What's inside
+## How to use it
+
+1. Pick a track and read "Which track is for me?" at the bottom of its page.
+2. Open the target resume for your role.
+3. Follow the owner's guide and build the projects.
+4. Write your own resume from what you actually did. You can print any page to PDF to compare layouts.
+
+## Tracks
 
 | Track | Roles |
 |---|---|
-| 💻 Software Engineering | Backend · Frontend · Full-Stack · Mobile · SWE · QA · DevOps · AppSec |
-| 📊 Data & AI | Data Scientist · Data Engineer · ML Engineer · Data Analyst · MLOps |
-| 🌐 Networks & Infrastructure | Network · SysAdmin · Cloud · Cybersecurity · Help Desk |
-| ⚙️ Hardware & Embedded | Hardware Design · Embedded · FPGA · Robotics/IoT |
-| 🎨 Design & Creative | UI/UX · Game Development · Computer Vision/Graphics |
-| 📈 Management & Architecture | Software Architect · Solutions · Project Manager · Product Manager · IT Consultant |
+| Software engineering | Backend, Frontend, Full-Stack, Mobile, SWE, QA, DevOps, AppSec |
+| Data and AI | Data Scientist, Data Engineer, ML Engineer, Data Analyst, MLOps |
+| Networks and infrastructure | Network, SysAdmin, Cloud, Cybersecurity, Help Desk |
+| Hardware and embedded | Hardware Design, Embedded, FPGA, Robotics/IoT |
+| Design and creative | UI/UX, Game Development, Computer Vision/Graphics |
+| Management and architecture | Software Architect, Solutions, Project Manager, Product Manager, IT Consultant |
 
-**Every role = 3 pages:**
+## Sources
 
-1. **Target resume** (English + Persian) — a realistic, quantified model resume
-2. **Owner's guide** — the story behind it, a 4-phase learning roadmap, step-by-step build instructions for each portfolio project, STAR stories for interviews, a final checklist, red lines, and a curated book list
-3. **Portfolio page** — a simulated GitHub-style showcase with complete self-build instructions (no fake links, ever)
+The principles page draws on the Ladders eye-tracking study, the Schmidt & Hunter (1998) and [Sackett et al. (2022)](https://pubmed.ncbi.nlm.nih.gov/34968080/) meta-analyses of hiring methods, Laszlo Bock's X-Y-Z formula (*Work Rules!*), HBR resume guidance and the HBS/Accenture *Hidden Workers* report (2021).
 
-**Plus shared pages:** evidence-based resume principles · learning resources with a general track-selection guide · interview preparation.
+## Building the site
 
-## 🧭 Philosophy
-
-- **Emulate, don't copy.** The resumes are targets to practice toward — "one day I truly own this resume."
-- **Never lie.** Honesty is the only sustainable strategy; fabricated experience collapses in the first technical interview.
-- **Evidence over opinion.** Every rule is grounded in real hiring research: TheLadders eye-tracking study (7.4 s first scan), Schmidt & Hunter's 85-year meta-analysis (work samples & structured interviews ≫ resume screening), Google's XYZ formula (Laszlo Bock, *Work Rules!*), HBR resume guidance, HBS *"Hidden Workers"* (2021), and ATS reality checks.
-
-## 🛠 For developers
-
-Pure static HTML + a small Python generator with **zero dependencies** (Python 3.8+):
+The pages are static HTML generated by a Python script with no dependencies (Python 3.8+).
 
 ```bash
-python3 build/build.py        # regenerate into resume-kit/
-python3 build/build.py docs   # regenerate the published site in-place
+python3 build/build.py docs   # rebuild the published site
+python3 build/build.py        # build a copy into resume-kit/
 ```
 
-Structure:
+The script only replaces the files it generates. Anything else in the target folder is left alone.
 
 ```
-docs/            the published site (00-index.html first, then numbered folders per track)
-build/           generator: templates, bilingual content, per-role data & translations
-resume-list.md   the official 6-track × 30-role scope list
+docs/            the published site (GitHub Pages)
+build/           templates, content and translations
+resume-list.md   the list of roles
 ```
 
-## 🇮🇷 خلاصه به فارسی
+CI rebuilds the site on every pull request and fails if `docs/` does not match `build/`.
 
-**«کارخانهٔ رزومه مهندسی کامپیوتر»** — یک مجموعهٔ رایگان و دوزبانه برای ورود به بازار کار فناوری:
+## Limits
 
-- **۳۰ نقش** در ۶ گرایش؛ برای هر نقش: **رزومهٔ الگو** (فارسی + انگلیسی)، **راهنمای صاحب رزومه** (نقشهٔ یادگیری ۴ مرحله‌ای، آموزش ساخت پروژه‌های نمونه‌کار، داستان‌های STAR، چک‌لیست نهایی و کتاب‌ها) و **صفحهٔ نمونه‌کار** با دستورالعمل کامل ساخت — بدون هیچ لینک جعلی.
-- در انتهای هر گرایش، راهنمای **«کدام مسیر برای من است؟»** برای کسانی که می‌خواهند یک گرایش انتخاب کنند.
-- همه‌چیز بر اساس پژوهش‌های واقعی استخدام نوشته شده؛ قانون طلایی: **هرگز دروغ ننویس — الگو را بساز، کپی نکن.**
+- The content is aimed at the London job market. Change location, format and length for other countries.
+- The hiring research is summarised from published abstracts and articles. Read the originals before relying on a number.
+- Fonts load from Google Fonts. Offline, pages use a system font.
+
+## خلاصه به فارسی
+
+مجموعه‌ای رایگان و دوزبانه برای ۳۰ نقش مهندسی کامپیوتر در ۶ گرایش. هر نقش سه صفحه دارد:
+
+- **رزومهٔ الگو** (فارسی و انگلیسی)
+- **راهنمای صاحب رزومه:** نقشهٔ یادگیری چهارمرحله‌ای، ساخت پروژه‌های نمونه‌کار، داستان‌های STAR، چک‌لیست و کتاب‌ها
+- **صفحهٔ نمونه‌کار** با دستور ساخت کامل هر پروژه
+
+در پایان هر گرایش بخش «کدام مسیر برای من است؟» آمده است. همهٔ آدم‌ها، شرکت‌ها و عددها خیالی و آموزشی‌اند. رزومه را کپی نکنید؛ پروژه‌ها را بسازید و دربارهٔ کار واقعی خودتان بنویسید.
 
 ## License
 
-[MIT](LICENSE) — free to use, share and adapt. A link back is appreciated but not required.
+[MIT](LICENSE). A link back is appreciated but not required.
