@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Builds the bilingual resume kit: index + categories + per-role resume/guide/portfolio pages."""
-import os, sys
+import os, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tpl
 from meta import CATS
+import organize
 from data_c1 import ROLES as R1
 from data_c2 import ROLES as R2
 from data_c3 import ROLES as R3
@@ -41,39 +42,44 @@ def prep(r, tr):
     G.setdefault("books", r.get("books", []))
     return tr
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def write_site(out):
+    """Write every page into the empty folder out."""
     n = 0
     idx_cats = [dict(c, roles=BY_CAT[c["slug"]]) for c in CATS]
     for c in idx_cats:
         for r in c["roles"]:
             r["teaser_en"] = TR[r["slug"]].get("teaser_en", "")
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(tpl.render_index(idx_cats)); n += 1
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(tpl.render_index(idx_cats)); n += 1
     for c in CATS:
         cc = dict(c, roles=BY_CAT[c["slug"]])
         for r in cc["roles"]:
             r["teaser_en"] = TR[r["slug"]].get("teaser_en", "")
-        open(os.path.join(OUT, f"cat-{c['slug']}.html"), "w", encoding="utf-8").write(tpl.render_category(cc)); n += 1
+        open(os.path.join(out, f"cat-{c['slug']}.html"), "w", encoding="utf-8").write(tpl.render_category(cc)); n += 1
     for c in CATS:
         rs = BY_CAT[c["slug"]]
         for i, r0 in enumerate(rs):
             r = dict(r0)
             r["next"] = rs[(i + 1) % len(rs)]["slug"]
             tr = prep(r, TR[r["slug"]])
-            open(os.path.join(OUT, f"resume-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_resume(r, c, tr)); n += 1
-            open(os.path.join(OUT, f"guide-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_guide(r, c, tr)); n += 1
-            open(os.path.join(OUT, f"portfolio-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_portfolio(r, c, tr)); n += 1
-    open(os.path.join(OUT, "principles.html"), "w", encoding="utf-8").write(tpl.render_principles()); n += 1
-    open(os.path.join(OUT, "resources.html"), "w", encoding="utf-8").write(tpl.render_resources()); n += 1
-    open(os.path.join(OUT, "interview.html"), "w", encoding="utf-8").write(tpl.render_interview()); n += 1
-    import organize
-    written = organize.organize(OUT, {r["slug"]: r["cat"] for r in ALL})
-    print(f"OK: {n} files written to {OUT} (organized: {len(written)} files)")
+            open(os.path.join(out, f"resume-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_resume(r, c, tr)); n += 1
+            open(os.path.join(out, f"guide-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_guide(r, c, tr)); n += 1
+            open(os.path.join(out, f"portfolio-{r['slug']}.html"), "w", encoding="utf-8").write(tpl.render_portfolio(r, c, tr)); n += 1
+    open(os.path.join(out, "principles.html"), "w", encoding="utf-8").write(tpl.render_principles()); n += 1
+    open(os.path.join(out, "resources.html"), "w", encoding="utf-8").write(tpl.render_resources()); n += 1
+    open(os.path.join(out, "interview.html"), "w", encoding="utf-8").write(tpl.render_interview()); n += 1
+    written = organize.organize(out, {r["slug"]: r["cat"] for r in ALL})
+    print(f"OK: {n} pages written (organized: {len(written)} files)")
     slugs = [r["slug"] for r in ALL]
     assert len(slugs) == len(set(slugs)), "duplicate slugs!"
     missing = [s for s in slugs if s not in TR]
     assert not missing, f"missing translations: {missing}"
     print(f"roles: {len(ALL)} -> " + ", ".join(f"{c['slug']}={len(BY_CAT[c['slug']])}" for c in CATS))
+
+def main():
+    with tempfile.TemporaryDirectory() as stage:
+        write_site(stage)
+        organize.publish(stage, OUT)
+    print(f"site is in {OUT}")
 
 if __name__ == "__main__":
     main()

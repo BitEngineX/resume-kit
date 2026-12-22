@@ -27,6 +27,9 @@ ROOT_MAP = {
 
 ROLE_CAT = {}  # role slug -> category slug (filled by organize())
 
+# Top-level names the generator creates. publish() replaces only these.
+OWNED = [*ROOT_MAP.values(), *CAT_DIR.values(), "index.html"]
+
 def new_path(name):
     """Map a flat filename to its organized relative path."""
     if name in ROOT_MAP:
@@ -52,7 +55,21 @@ def _rewrite(html, dst_dir):
         return "href=%s%s%s%s" % (q, rel, tail, q)
     return _HREF.sub(sub, html)
 
+def publish(stage, out):
+    """Move the generated site from stage into out. Other files in out are kept."""
+    os.makedirs(out, exist_ok=True)
+    for name in OWNED:
+        dst = os.path.join(out, name)
+        if os.path.isdir(dst):
+            shutil.rmtree(dst)
+        elif os.path.lexists(dst):
+            os.remove(dst)
+        src = os.path.join(stage, name)
+        if os.path.exists(src):
+            shutil.move(src, dst)
+
 def organize(out, role_cat=None):
+    """Arrange the flat pages in out, which must be build.py's temporary folder."""
     global ROLE_CAT
     if role_cat:
         ROLE_CAT = role_cat
@@ -61,10 +78,9 @@ def organize(out, role_cat=None):
     for fn in os.listdir(out):
         if fn.endswith(".html") and not fn[0].isdigit():
             flat[fn] = open(os.path.join(out, fn), encoding="utf-8").read()
-    # 2) wipe output dir completely
-    for fn in os.listdir(out):
-        p = os.path.join(out, fn)
-        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    # 2) remove the flat files
+    for fn in flat:
+        os.remove(os.path.join(out, fn))
     # 3) write organized tree, root files first (00-index.html very first)
     written = []
     for name in sorted(flat, key=new_path):
