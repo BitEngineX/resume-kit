@@ -16,6 +16,8 @@ Layout:
 """
 import os, re, shutil
 
+import tpl
+
 CAT_ORDER = ["software", "data", "infra", "hardware", "design", "mgmt"]
 CAT_DIR = {slug: "%02d-%s" % (i + 4, slug) for i, slug in enumerate(CAT_ORDER)}
 ROOT_MAP = {
@@ -28,7 +30,7 @@ ROOT_MAP = {
 ROLE_CAT = {}  # role slug -> category slug (filled by organize())
 
 # Top-level names the generator creates. publish() replaces only these.
-OWNED = [*ROOT_MAP.values(), *CAT_DIR.values(), "index.html"]
+OWNED = [*ROOT_MAP.values(), *CAT_DIR.values(), "index.html", "og.png"]
 
 def new_path(name):
     """Map a flat filename to its organized relative path."""
@@ -92,7 +94,10 @@ def organize(out, role_cat=None):
     # 4) web-server entry stub: / -> 00-index.html (keeps 00-index.html first in listings)
     stub = ('<!DOCTYPE html><html><head><meta charset="utf-8">'
             '<meta http-equiv="refresh" content="0; url=00-index.html">'
-            '<title>Computer Engineering Resume Kit</title></head>'
+            '<title>Computer Engineering Resume Kit</title>'
+            + tpl.social_tags("Computer Engineering Resume Kit",
+                              "30 model resumes with build guides and portfolios, in English and Persian.")
+            + '</head>'
             '<body><a href="00-index.html">Enter &#8594; Computer Engineering Resume Kit / '
             '&#1608;&#1585;&#1608;&#1583; &#1705;&#1575;&#1585;&#1582;&#1575;&#1606;&#1607; &#1585;&#1586;&#1608;&#1605;&#1607;</a></body></html>')
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(stub)

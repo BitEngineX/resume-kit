@@ -189,6 +189,18 @@ FOOTER = """<div class="footer">
   <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
 </div>"""
 
+SITE_URL = "https://bitenginex.github.io/resume-kit/"
+
+def social_tags(title, description):
+    """Link preview tags (Open Graph and Twitter card)."""
+    return (f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(description)}">\n'
+            f'<meta property="og:image" content="{SITE_URL}og.png">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">')
+
 def shell(title_fa, title_en, body, desc_fa="", desc_en="", footer=True):
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -197,6 +209,7 @@ def shell(title_fa, title_en, body, desc_fa="", desc_en="", footer=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title_en)} | {esc(title_fa)}</title>
 <meta name="description" content="{esc(desc_en)} {esc(desc_fa)}">
+{social_tags(f"{title_en} | {title_fa}", f"{desc_en} {desc_fa}".strip())}
 <style>{CSS}</style>
 </head>
 <body>

@@ -68,6 +68,8 @@ def write_site(out):
     open(os.path.join(out, "resources.html"), "w", encoding="utf-8").write(tpl.render_resources()); n += 1
     open(os.path.join(out, "interview.html"), "w", encoding="utf-8").write(tpl.render_interview()); n += 1
     written = organize.organize(out, {r["slug"]: r["cat"] for r in ALL})
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "og.png"),
+                    os.path.join(out, "og.png"))
     print(f"OK: {n} pages written (organized: {len(written)} files)")
     slugs = [r["slug"] for r in ALL]
     assert len(slugs) == len(set(slugs)), "duplicate slugs!"
