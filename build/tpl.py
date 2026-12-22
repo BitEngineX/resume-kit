@@ -189,6 +189,18 @@ FOOTER = """<div class="footer">
   <span class="b-en">Computer Engineering Resume Kit &mdash; built on reputable hiring research. All personas, companies and stats are fictional and educational.</span></div>
 </div>"""
 
+SITE_URL = "https://bitenginex.github.io/resume-kit/"
+
+def social_tags(title, description):
+    """Link preview tags (Open Graph and Twitter card)."""
+    return (f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(description)}">\n'
+            f'<meta property="og:image" content="{SITE_URL}og.png">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">')
+
 def shell(title_fa, title_en, body, desc_fa="", desc_en="", footer=True):
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -197,6 +209,7 @@ def shell(title_fa, title_en, body, desc_fa="", desc_en="", footer=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title_en)} | {esc(title_fa)}</title>
 <meta name="description" content="{esc(desc_en)} {esc(desc_fa)}">
+{social_tags(f"{title_en} | {title_fa}", f"{desc_en} {desc_fa}".strip())}
 <style>{CSS}</style>
 </head>
 <body>
@@ -267,7 +280,7 @@ def render_index(cats):
   <div class="callout tip"><div class="tag">گام ۳ — راهنما را مو‌به‌مو اجرا کن</div>
   <p class="small">راهنمای همان صفحه، نقشه راه یادگیری، دستور ساخت پروژه‌ها و داستان‌های مصاحبه را دارد. طبق آن تمرین کن.</p></div>
   <div class="callout tip"><div class="tag">گام ۴ — نمونه‌کار بساز، نه ادعا</div>
-  <p class="small">پژوهش‌ها نشان می‌دهند نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام است. صفحات پروژه، دقیقاً همان چیزی است که باید بسازی.</p></div>
+  <p class="small">پژوهش‌های استخدام، روش‌های مرتبط با خود شغل (مصاحبهٔ ساختاریافته، کار عملی) را از سابقه و مدرک دقیق‌تر می‌دانند. صفحات پروژه نشان می‌دهند چه بسازی تا برای آن‌ها آماده شوی.</p></div>
 </div>
 </div>
 
@@ -283,7 +296,7 @@ def render_index(cats):
   <div class="callout tip"><div class="tag">Step 3 &mdash; Follow the build guide</div>
   <p class="small">The guide contains the learning roadmap, project build instructions and interview stories. Practice accordingly.</p></div>
   <div class="callout tip"><div class="tag">Step 4 &mdash; Build proof, not claims</div>
-  <p class="small">Research shows real work samples are the strongest hiring predictor. The project pages show exactly what to build.</p></div>
+  <p class="small">Hiring research rates job-related methods (structured interviews, hands-on tasks) above experience or degrees. The project pages show what to build so you are ready for them.</p></div>
 </div>
 </div>
 
@@ -291,29 +304,29 @@ def render_index(cats):
 <div class="cards">{cards}</div>
 
 <div class="b-fa" dir="rtl">
-<h2>&#9889; چرا این رزومه‌ها «ردنشدنی» طراحی شده‌اند؟</h2>
+<h2>&#9889; این رزومه‌ها چطور نوشته شده‌اند</h2>
 <ul>
   <li><b>۷.۴ ثانیه فرصت اول</b> — چیدمان ساده، عناوین بولد، خلاصه بالای صفحه (مطالعه ردیابی چشمی Ladders)</li>
   <li><b>فرمول X&ndash;Y&ndash;Z</b> — هر بولت: دستاورد + مقایسه + روش، با عدد (لازلو باک، <i>Work Rules!</i>)</li>
-  <li><b>شواهد به‌جای ادعا</b> — نمونه‌کار واقعی معتبرترین پیش‌بینی‌کننده عملکرد (فراتحلیل Schmidt &amp; Hunter)</li>
+  <li><b>شواهد به‌جای ادعا</b>: پروژهٔ واقعی برای مصاحبهٔ ساختاریافته و کار عملی حرف برای گفتن می‌دهد (<a href="principles.html">اصول علمی</a>)</li>
   <li><b>سفارشی‌سازی</b> — تطابق با کلمات هر آگهی (گزارش HBS/Accenture)</li>
   <li><b>دو زبانه</b> — رزومه به انگلیسی (بازار کار) + راهنما به فارسی، و برعکس؛ با یک کلیک</li>
 </ul>
 <div class="callout gold"><div class="tag">&#128161; یادآوری مهم</div>
-<p class="small">هیچ رزومه‌ای «۱۰۰٪ تضمینی» نیست؛ اما ترکیب این اصول + نمونه‌کار واقعی، شانس را به حداکثر می‌رساند. تنها خط قرمز: <b>هرگز دروغ ننویس</b>.</p></div>
+<p class="small">هیچ رزومه‌ای تضمینی نیست. تنها خط قرمز: <b>هرگز دروغ ننویس</b>.</p></div>
 </div>
 
 <div class="b-en" dir="ltr">
-<h2>&#9889; Why These Resumes Are Designed to Be &ldquo;Un-rejectable&rdquo;</h2>
+<h2>&#9889; How These Resumes Are Written</h2>
 <ul>
   <li><b>The 7.4-second first impression</b> &mdash; simple layout, bold titles, summary at top (Ladders eye-tracking study)</li>
   <li><b>The X&ndash;Y&ndash;Z formula</b> &mdash; every bullet: accomplishment + comparison + method, with numbers (Laszlo Bock, <i>Work Rules!</i>)</li>
-  <li><b>Evidence over claims</b> &mdash; real work samples are the strongest performance predictor (Schmidt &amp; Hunter meta-analysis)</li>
+  <li><b>Evidence over claims</b>: real projects give you something concrete to show in structured interviews and hands-on tasks (<a href="principles.html">The Science</a>)</li>
   <li><b>Tailoring</b> &mdash; mirror each job posting&rsquo;s language (HBS/Accenture report)</li>
   <li><b>Bilingual</b> &mdash; resumes in English (job market) + guides in Farsi, and vice versa; one click</li>
 </ul>
 <div class="callout gold"><div class="tag">&#128161; Important reminder</div>
-<p class="small">No resume is &ldquo;100% guaranteed&rdquo;; but these principles + real proof maximize your odds. One red line: <b>never lie</b>.</p></div>
+<p class="small">No resume is guaranteed to work. One red line: <b>never lie</b>.</p></div>
 </div>
 """
     return shell("کارخانه رزومه مهندسی کامپیوتر", "Computer Engineering Resume Kit", body,
@@ -529,14 +542,14 @@ def render_guide(r, cat, tr):
 {fa(['<b>فرمول X&ndash;Y&ndash;Z</b> (باق): هر بولت = دستاورد + مقایسه + روش، با عدد.',
  '<b>قانون ۷.۴ ثانیه</b> (Ladders): خلاصه بالای صفحه، عناوین بولد، چیدمان تمیز.',
  '<b>بدون صفت توخالی</b> (HBR): به‌جای «نتیجه‌گرا»، مثال و عدد بیاور.',
- '<b>شواهد نه ادعا</b> (Schmidt &amp; Hunter): نمونه‌کار واقعی قوی‌ترین پیش‌بینی‌کننده استخدام.',
+ '<b>شواهد نه ادعا</b>: پروژه‌های واقعی‌ای داشته باش که بتوانی درباره‌شان به پرسش‌های دقیق جواب بدهی.',
  '<b>سفارشی‌سازی برای هر آگهی</b> (HBS ۲۰۲۱): کلمات کلیدی آگهی را بازتاب بده.'])}</div></div>
 <div class="b-en" dir="ltr">{fa(G["whys"])}
 <div class="callout"><div class="tag">Standards used in every resume of this kit</div>
 {fa(['<b>The X&ndash;Y&ndash;Z formula</b> (Bock): every bullet = accomplishment + comparison + method, with numbers.',
  '<b>The 7.4-second rule</b> (Ladders): summary on top, bold titles, clean layout.',
  '<b>No hollow adjectives</b> (HBR): show examples and numbers instead of &ldquo;results-driven&rdquo;.',
- '<b>Evidence over claims</b> (Schmidt &amp; Hunter): real work samples are the strongest hiring predictor.',
+ '<b>Evidence over claims</b>: have real projects you can answer detailed questions about.',
  '<b>Tailor per posting</b> (HBS 2021): mirror each job ad&rsquo;s keywords.'])}</div></div>
 
 <h2><span class="b-fa">&#127758; داستان این پرسونا (الگوی مسیر)</span><span class="b-en">&#127758; The persona&rsquo;s story (path model)</span></h2>
@@ -684,8 +697,9 @@ def render_principles():
 <h2>۲. فرمول طلایی X&ndash;Y&ndash;Z (لازلو باک، Work Rules!)</h2>
 <div class="callout gold"><div class="tag">I accomplished X, relative to Y, by doing Z</div>
 <p class="small">معاون سابق منابع انسانی گوگل: «دستاورد + مقایسه + روش». مثال خودش: به‌جای «نویسنده مقاله» بنویس «۵۰ مقاله چاپ‌شده در مقایسه با میانگین ۶ مقاله». رزومه‌ها همچنین به‌خاطر <b>غلط تایپی، فرمت شلخته، طول زیاد و دروغ</b> رد می‌شوند.</p></div>
-<h2>۳. چه چیزی واقعاً عملکرد شغلی را پیش‌بینی می‌کند؟ &mdash; Schmidt &amp; Hunter (1998)</h2>
-<p class="small">فراتحلیل کلاسیک (۸۵ سال پژوهش، نشریه <i>Psychological Bulletin</i>): معتبرترین پیش‌بینی‌کننده‌ها <b>تست نمونه‌کار (r≈.54)</b>، <b>توانایی شناختی (r≈.51)</b> و <b>مصاحبه ساختاریافته (r≈.51)</b>؛ غربالگری رزومه بر اساس مدرک/سابقه بسیار ضعیف‌تر است. گوگل هم در <i>Work Rules!</i> تست نمونه‌کار را بهترین پیش‌بینی‌کننده (۲۹٪) می‌داند.</p>
+<h2>۳. چه چیزی عملکرد شغلی را پیش‌بینی می‌کند؟ &mdash; Schmidt &amp; Hunter (1998) و Sackett و همکاران (2022)</h2>
+<p class="small">فراتحلیل کلاسیک Schmidt &amp; Hunter (۸۵ سال پژوهش، <i>Psychological Bulletin</i>) <b>آزمون نمونه‌کار (r≈.54)</b>، <b>توانایی شناختی (r≈.51)</b> و <b>مصاحبهٔ ساختاریافته (r≈.51)</b> را در صدر گذاشت و سال‌های سابقه و مدرک را بسیار ضعیف‌تر دانست. سال ۲۰۲۲، <a href="https://pubmed.ncbi.nlm.nih.gov/34968080/">Sackett و همکاران</a> در <i>Journal of Applied Psychology</i> نشان دادند بسیاری از این برآوردها، به‌خاطر تصحیح بیش‌ازحدِ «محدودیت دامنه»، ۰٫۱ تا ۰٫۲ بالاتر از واقع بوده‌اند. در برآورد تازه <b>مصاحبهٔ ساختاریافته (r≈.42)</b> اول است و بعد آزمون دانش شغلی (r≈.40)، پرسش‌نامهٔ سوابق یا biodata (r≈.38)، آزمون نمونه‌کار (r≈.33) و توانایی شناختی (r≈.31) (<a href="https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance-new-research-says-its-time-to-think-again/">خلاصه از SIOP</a>). عدد ۲۹٪ برای نمونه‌کار در <i>Work Rules!</i> از همان تحلیل ۱۹۹۸ می‌آید.</p>
+<p class="small">برای تو: مصاحبهٔ ساختاریافته و کار عملی را تمرین کن؛ رزومه فقط تو را به آن‌ها می‌رساند. پروژهٔ نمونه‌کار همان «آزمون نمونه‌کار» نیست، ولی برای هر دو آماده‌ات می‌کند.</p>
 <h2>۴. راهنمای Harvard Business Review و Harvard</h2>
 <ul class="small">
   <li><b>Amy Gallo (HBR):</b> رزومه «سند بازاریابی» است؛ خلاصه قوی، اعداد، سفارشی‌سازی، بازخورد.</li>
@@ -720,8 +734,9 @@ def render_principles():
 <h2>2. The golden X&ndash;Y&ndash;Z formula (Laszlo Bock, Work Rules!)</h2>
 <div class="callout gold"><div class="tag">I accomplished X, relative to Y, by doing Z</div>
 <p class="small">Google&rsquo;s former SVP of People Ops: &ldquo;accomplishment + comparison + method&rdquo;. His example: instead of &ldquo;wrote editorials&rdquo;, write &ldquo;50 op-eds published vs. an average of 6&rdquo;. Resumes are also rejected for <b>typos, sloppy formatting, excessive length and lies</b>.</p></div>
-<h2>3. What actually predicts job performance? &mdash; Schmidt &amp; Hunter (1998)</h2>
-<p class="small">The classic meta-analysis (85 years of research, <i>Psychological Bulletin</i>): the top predictors are <b>work-sample tests (r≈.54)</b>, <b>general mental ability (r≈.51)</b> and <b>structured interviews (r≈.51)</b> &mdash; resume screening on education/experience is far weaker. Google&rsquo;s <i>Work Rules!</i> likewise names work samples the best predictor (29%).</p>
+<h2>3. What predicts job performance? &mdash; Schmidt &amp; Hunter (1998) and Sackett et al. (2022)</h2>
+<p class="small">The classic Schmidt &amp; Hunter meta-analysis (85 years of research, <i>Psychological Bulletin</i>) ranked <b>work-sample tests (r≈.54)</b>, <b>general mental ability (r≈.51)</b> and <b>structured interviews (r≈.51)</b> at the top, far above years of experience or education. In 2022, <a href="https://pubmed.ncbi.nlm.nih.gov/34968080/">Sackett et al.</a> (<i>Journal of Applied Psychology</i>) showed that many such estimates were .10 to .20 too high because of over-correction for range restriction. In their revision <b>structured interviews (.42)</b> come first, then job knowledge tests (.40), empirically keyed biodata (.38), work samples (.33) and cognitive ability (.31) (<a href="https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance-new-research-says-its-time-to-think-again/">SIOP summary</a>). The 29% figure for work samples in Google&rsquo;s <i>Work Rules!</i> comes from the 1998 analysis.</p>
+<p class="small">For you: practise structured interviews and hands-on tasks; the resume only gets you to them. A portfolio project is not the same as a work-sample test, but building one prepares you for both.</p>
 <h2>4. HBR &amp; Harvard guidance</h2>
 <ul class="small">
   <li><b>Amy Gallo (HBR):</b> the resume is a marketing document; strong summary, numbers, tailoring, feedback.</li>
