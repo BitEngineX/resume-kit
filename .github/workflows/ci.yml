@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: docs/ matches build/
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Rebuild the site
+        run: python build/build.py docs
+      - name: Fail if the committed site is out of date
+        run: |
+          git add -A docs
+          if ! git diff --cached --quiet -- docs; then
+            echo "::error::docs/ is out of date. Run 'python build/build.py docs' and commit the result."
+            git --no-pager diff --cached --stat -- docs
+            exit 1
+          fi
